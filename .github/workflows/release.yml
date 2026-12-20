@@ -74,6 +74,10 @@ jobs:
           "tag=v$newVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Build and package Windows NSIS installer
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' && 'true' || 'false' }}
         run: npm run package:win
 
       - name: Commit version bump and push tag
