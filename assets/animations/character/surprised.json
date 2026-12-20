@@ -1,0 +1,66 @@
+{
+  "id": "surprised",
+  "name": "Surprised",
+  "category": "expression",
+  "duration": 1.2,
+  "loop": false,
+  "easing": "easeOutBack",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "head": {
+          "y": 0
+        },
+        "mouth": {
+          "scaleY": 1
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "torso": {
+          "y": -24
+        },
+        "head": {
+          "y": -30
+        },
+        "upperArmL": {
+          "rotation": 65
+        },
+        "upperArmR": {
+          "rotation": -65
+        },
+        "mouth": {
+          "scaleY": 2.0,
+          "scaleX": 0.8
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "y": -8
+        },
+        "head": {
+          "y": -10
+        },
+        "upperArmL": {
+          "rotation": 50
+        },
+        "upperArmR": {
+          "rotation": -50
+        },
+        "mouth": {
+          "scaleY": 1.5,
+          "scaleX": 0.9
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "wipe",
+  "name": "Wipe",
+  "duration": 0.6,
+  "easing": "easeInOutCubic",
+  "effect": "wipe"
+}

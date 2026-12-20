@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "transitions": [
+    {
+      "id": "fade",
+      "name": "Fade to Black",
+      "duration": 0.6,
+      "file": "animations/transitions/fade.json"
+    },
+    {
+      "id": "cross_dissolve",
+      "name": "Cross Dissolve",
+      "duration": 0.7,
+      "file": "animations/transitions/cross_dissolve.json"
+    },
+    {
+      "id": "slide",
+      "name": "Slide Left",
+      "duration": 0.6,
+      "file": "animations/transitions/slide.json"
+    },
+    {
+      "id": "wipe",
+      "name": "Wipe",
+      "duration": 0.6,
+      "file": "animations/transitions/wipe.json"
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "duration": 0.65,
+      "file": "animations/transitions/push.json"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom Through",
+      "duration": 0.65,
+      "file": "animations/transitions/zoom.json"
+    }
+  ]
+}

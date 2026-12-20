@@ -1,0 +1,19 @@
+{
+  "id": "slide_in_left",
+  "name": "Slide In Left",
+  "duration": 0.8,
+  "loop": false,
+  "easing": "easeOutCubic",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetX": -280,
+      "opacity": 0
+    },
+    {
+      "time": 1,
+      "offsetX": 0,
+      "opacity": 1
+    }
+  ]
+}

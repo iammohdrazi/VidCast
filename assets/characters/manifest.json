@@ -1,0 +1,1344 @@
+{
+  "schemaVersion": "1.0.0",
+  "characters": [
+    {
+      "id": "doctor",
+      "name": "Doctor",
+      "profession": "doctor",
+      "category": "Healthcare",
+      "tags": [
+        "doctor",
+        "medical",
+        "white coat",
+        "stethoscope",
+        "hospital"
+      ],
+      "description": "Friendly doctor in a white lab coat with a stethoscope.",
+      "status": "ready",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "stethoscope",
+      "preview": "characters/doctor/preview.png",
+      "fullSvg": "characters/doctor/full.svg",
+      "parts": {
+        "hair": {
+          "file": "characters/doctor/parts/hair.svg",
+          "pivot": {
+            "x": 256,
+            "y": 200
+          },
+          "zIndex": 0
+        },
+        "upperLegL": {
+          "file": "characters/doctor/parts/upperLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 504
+          },
+          "zIndex": 1
+        },
+        "lowerLegL": {
+          "file": "characters/doctor/parts/lowerLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 602
+          },
+          "zIndex": 2
+        },
+        "footL": {
+          "file": "characters/doctor/parts/footL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 714
+          },
+          "zIndex": 3
+        },
+        "upperLegR": {
+          "file": "characters/doctor/parts/upperLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 504
+          },
+          "zIndex": 4
+        },
+        "lowerLegR": {
+          "file": "characters/doctor/parts/lowerLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 602
+          },
+          "zIndex": 5
+        },
+        "footR": {
+          "file": "characters/doctor/parts/footR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 714
+          },
+          "zIndex": 6
+        },
+        "upperArmL": {
+          "file": "characters/doctor/parts/upperArmL.svg",
+          "pivot": {
+            "x": 162,
+            "y": 334
+          },
+          "zIndex": 7
+        },
+        "lowerArmL": {
+          "file": "characters/doctor/parts/lowerArmL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 404
+          },
+          "zIndex": 8
+        },
+        "handL": {
+          "file": "characters/doctor/parts/handL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 476
+          },
+          "zIndex": 9
+        },
+        "torso": {
+          "file": "characters/doctor/parts/torso.svg",
+          "pivot": {
+            "x": 256,
+            "y": 496
+          },
+          "zIndex": 10
+        },
+        "head": {
+          "file": "characters/doctor/parts/head.svg",
+          "pivot": {
+            "x": 256,
+            "y": 286
+          },
+          "zIndex": 11
+        },
+        "mouth": {
+          "file": "characters/doctor/parts/mouth.svg",
+          "pivot": {
+            "x": 256,
+            "y": 244
+          },
+          "zIndex": 12
+        },
+        "hat": {
+          "file": "characters/doctor/parts/hat.svg",
+          "pivot": {
+            "x": 256,
+            "y": 152
+          },
+          "zIndex": 13
+        },
+        "upperArmR": {
+          "file": "characters/doctor/parts/upperArmR.svg",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "zIndex": 14
+        },
+        "lowerArmR": {
+          "file": "characters/doctor/parts/lowerArmR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 404
+          },
+          "zIndex": 15
+        },
+        "handR": {
+          "file": "characters/doctor/parts/handR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 476
+          },
+          "zIndex": 16
+        },
+        "prop": {
+          "file": "characters/doctor/parts/prop.svg",
+          "pivot": {
+            "x": 363,
+            "y": 492
+          },
+          "zIndex": 17
+        }
+      },
+      "variants": [
+        {
+          "id": "classic",
+          "name": "Classic White",
+          "preview": "characters/doctor/variants/classic.svg",
+          "colors": {
+            "torso": "#FFFFFF",
+            "sleeve": "#FFFFFF",
+            "pants": "#334155",
+            "accent": "#38BDF8"
+          }
+        },
+        {
+          "id": "scrubs_teal",
+          "name": "Teal Scrubs",
+          "preview": "characters/doctor/variants/scrubs_teal.svg",
+          "colors": {
+            "torso": "#14B8A6",
+            "sleeve": "#14B8A6",
+            "pants": "#0F766E",
+            "accent": "#99F6E4"
+          }
+        },
+        {
+          "id": "scrubs_violet",
+          "name": "Pediatric Violet",
+          "preview": "characters/doctor/variants/scrubs_violet.svg",
+          "colors": {
+            "torso": "#8B5CF6",
+            "sleeve": "#8B5CF6",
+            "pants": "#4C1D95",
+            "accent": "#DDD6FE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "profession": "engineer",
+      "category": "Engineering",
+      "tags": [
+        "engineer",
+        "hard hat",
+        "vest",
+        "clipboard",
+        "blueprint"
+      ],
+      "description": "Site engineer wearing a yellow hard hat, orange vest, and carrying a clipboard.",
+      "status": "ready",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "clipboard",
+      "preview": "characters/engineer/preview.png",
+      "fullSvg": "characters/engineer/full.svg",
+      "parts": {
+        "hair": {
+          "file": "characters/engineer/parts/hair.svg",
+          "pivot": {
+            "x": 256,
+            "y": 200
+          },
+          "zIndex": 0
+        },
+        "upperLegL": {
+          "file": "characters/engineer/parts/upperLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 504
+          },
+          "zIndex": 1
+        },
+        "lowerLegL": {
+          "file": "characters/engineer/parts/lowerLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 602
+          },
+          "zIndex": 2
+        },
+        "footL": {
+          "file": "characters/engineer/parts/footL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 714
+          },
+          "zIndex": 3
+        },
+        "upperLegR": {
+          "file": "characters/engineer/parts/upperLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 504
+          },
+          "zIndex": 4
+        },
+        "lowerLegR": {
+          "file": "characters/engineer/parts/lowerLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 602
+          },
+          "zIndex": 5
+        },
+        "footR": {
+          "file": "characters/engineer/parts/footR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 714
+          },
+          "zIndex": 6
+        },
+        "upperArmL": {
+          "file": "characters/engineer/parts/upperArmL.svg",
+          "pivot": {
+            "x": 162,
+            "y": 334
+          },
+          "zIndex": 7
+        },
+        "lowerArmL": {
+          "file": "characters/engineer/parts/lowerArmL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 404
+          },
+          "zIndex": 8
+        },
+        "handL": {
+          "file": "characters/engineer/parts/handL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 476
+          },
+          "zIndex": 9
+        },
+        "torso": {
+          "file": "characters/engineer/parts/torso.svg",
+          "pivot": {
+            "x": 256,
+            "y": 496
+          },
+          "zIndex": 10
+        },
+        "head": {
+          "file": "characters/engineer/parts/head.svg",
+          "pivot": {
+            "x": 256,
+            "y": 286
+          },
+          "zIndex": 11
+        },
+        "mouth": {
+          "file": "characters/engineer/parts/mouth.svg",
+          "pivot": {
+            "x": 256,
+            "y": 244
+          },
+          "zIndex": 12
+        },
+        "hat": {
+          "file": "characters/engineer/parts/hat.svg",
+          "pivot": {
+            "x": 256,
+            "y": 152
+          },
+          "zIndex": 13
+        },
+        "upperArmR": {
+          "file": "characters/engineer/parts/upperArmR.svg",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "zIndex": 14
+        },
+        "lowerArmR": {
+          "file": "characters/engineer/parts/lowerArmR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 404
+          },
+          "zIndex": 15
+        },
+        "handR": {
+          "file": "characters/engineer/parts/handR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 476
+          },
+          "zIndex": 16
+        },
+        "prop": {
+          "file": "characters/engineer/parts/prop.svg",
+          "pivot": {
+            "x": 363,
+            "y": 492
+          },
+          "zIndex": 17
+        }
+      },
+      "variants": [
+        {
+          "id": "classic",
+          "name": "Safety Orange",
+          "preview": "characters/engineer/variants/classic.svg",
+          "colors": {
+            "torso": "#3B82F6",
+            "sleeve": "#3B82F6",
+            "pants": "#334155",
+            "accent": "#F97316"
+          }
+        },
+        {
+          "id": "lime",
+          "name": "Hi-Vis Lime",
+          "preview": "characters/engineer/variants/lime.svg",
+          "colors": {
+            "torso": "#1E3A8A",
+            "sleeve": "#1E3A8A",
+            "pants": "#1E293B",
+            "accent": "#84CC16"
+          }
+        },
+        {
+          "id": "coral",
+          "name": "Survey Coral",
+          "preview": "characters/engineer/variants/coral.svg",
+          "colors": {
+            "torso": "#475569",
+            "sleeve": "#475569",
+            "pants": "#1E293B",
+            "accent": "#FB7185"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lawyer",
+      "name": "Lawyer",
+      "profession": "lawyer",
+      "category": "Business & Law",
+      "tags": [
+        "lawyer",
+        "attorney",
+        "suit",
+        "tie",
+        "briefcase",
+        "court"
+      ],
+      "description": "Confident lawyer in a dark tailored suit with a red tie and leather briefcase.",
+      "status": "ready",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "briefcase",
+      "preview": "characters/lawyer/preview.png",
+      "fullSvg": "characters/lawyer/full.svg",
+      "parts": {
+        "hair": {
+          "file": "characters/lawyer/parts/hair.svg",
+          "pivot": {
+            "x": 256,
+            "y": 200
+          },
+          "zIndex": 0
+        },
+        "upperLegL": {
+          "file": "characters/lawyer/parts/upperLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 504
+          },
+          "zIndex": 1
+        },
+        "lowerLegL": {
+          "file": "characters/lawyer/parts/lowerLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 602
+          },
+          "zIndex": 2
+        },
+        "footL": {
+          "file": "characters/lawyer/parts/footL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 714
+          },
+          "zIndex": 3
+        },
+        "upperLegR": {
+          "file": "characters/lawyer/parts/upperLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 504
+          },
+          "zIndex": 4
+        },
+        "lowerLegR": {
+          "file": "characters/lawyer/parts/lowerLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 602
+          },
+          "zIndex": 5
+        },
+        "footR": {
+          "file": "characters/lawyer/parts/footR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 714
+          },
+          "zIndex": 6
+        },
+        "upperArmL": {
+          "file": "characters/lawyer/parts/upperArmL.svg",
+          "pivot": {
+            "x": 162,
+            "y": 334
+          },
+          "zIndex": 7
+        },
+        "lowerArmL": {
+          "file": "characters/lawyer/parts/lowerArmL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 404
+          },
+          "zIndex": 8
+        },
+        "handL": {
+          "file": "characters/lawyer/parts/handL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 476
+          },
+          "zIndex": 9
+        },
+        "torso": {
+          "file": "characters/lawyer/parts/torso.svg",
+          "pivot": {
+            "x": 256,
+            "y": 496
+          },
+          "zIndex": 10
+        },
+        "head": {
+          "file": "characters/lawyer/parts/head.svg",
+          "pivot": {
+            "x": 256,
+            "y": 286
+          },
+          "zIndex": 11
+        },
+        "mouth": {
+          "file": "characters/lawyer/parts/mouth.svg",
+          "pivot": {
+            "x": 256,
+            "y": 244
+          },
+          "zIndex": 12
+        },
+        "hat": {
+          "file": "characters/lawyer/parts/hat.svg",
+          "pivot": {
+            "x": 256,
+            "y": 152
+          },
+          "zIndex": 13
+        },
+        "upperArmR": {
+          "file": "characters/lawyer/parts/upperArmR.svg",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "zIndex": 14
+        },
+        "lowerArmR": {
+          "file": "characters/lawyer/parts/lowerArmR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 404
+          },
+          "zIndex": 15
+        },
+        "handR": {
+          "file": "characters/lawyer/parts/handR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 476
+          },
+          "zIndex": 16
+        },
+        "prop": {
+          "file": "characters/lawyer/parts/prop.svg",
+          "pivot": {
+            "x": 363,
+            "y": 492
+          },
+          "zIndex": 17
+        }
+      },
+      "variants": [
+        {
+          "id": "classic",
+          "name": "Charcoal & Red",
+          "preview": "characters/lawyer/variants/classic.svg",
+          "colors": {
+            "torso": "#1E293B",
+            "sleeve": "#1E293B",
+            "pants": "#0F172A",
+            "accent": "#DC2626"
+          }
+        },
+        {
+          "id": "navy",
+          "name": "Navy & Gold",
+          "preview": "characters/lawyer/variants/navy.svg",
+          "colors": {
+            "torso": "#1E3A8A",
+            "sleeve": "#1E3A8A",
+            "pants": "#172554",
+            "accent": "#EAB308"
+          }
+        },
+        {
+          "id": "plum",
+          "name": "Plum & Teal",
+          "preview": "characters/lawyer/variants/plum.svg",
+          "colors": {
+            "torso": "#581C87",
+            "sleeve": "#581C87",
+            "pants": "#3B0764",
+            "accent": "#14B8A6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "construction_worker",
+      "name": "Construction Worker",
+      "profession": "construction_worker",
+      "category": "Trades",
+      "tags": [
+        "construction",
+        "builder",
+        "hard hat",
+        "hammer",
+        "hi-vis"
+      ],
+      "description": "Hard-working builder wearing an orange hard hat, hi-vis vest, and holding a hammer.",
+      "status": "ready",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "hammer",
+      "preview": "characters/construction_worker/preview.png",
+      "fullSvg": "characters/construction_worker/full.svg",
+      "parts": {
+        "hair": {
+          "file": "characters/construction_worker/parts/hair.svg",
+          "pivot": {
+            "x": 256,
+            "y": 200
+          },
+          "zIndex": 0
+        },
+        "upperLegL": {
+          "file": "characters/construction_worker/parts/upperLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 504
+          },
+          "zIndex": 1
+        },
+        "lowerLegL": {
+          "file": "characters/construction_worker/parts/lowerLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 602
+          },
+          "zIndex": 2
+        },
+        "footL": {
+          "file": "characters/construction_worker/parts/footL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 714
+          },
+          "zIndex": 3
+        },
+        "upperLegR": {
+          "file": "characters/construction_worker/parts/upperLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 504
+          },
+          "zIndex": 4
+        },
+        "lowerLegR": {
+          "file": "characters/construction_worker/parts/lowerLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 602
+          },
+          "zIndex": 5
+        },
+        "footR": {
+          "file": "characters/construction_worker/parts/footR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 714
+          },
+          "zIndex": 6
+        },
+        "upperArmL": {
+          "file": "characters/construction_worker/parts/upperArmL.svg",
+          "pivot": {
+            "x": 162,
+            "y": 334
+          },
+          "zIndex": 7
+        },
+        "lowerArmL": {
+          "file": "characters/construction_worker/parts/lowerArmL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 404
+          },
+          "zIndex": 8
+        },
+        "handL": {
+          "file": "characters/construction_worker/parts/handL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 476
+          },
+          "zIndex": 9
+        },
+        "torso": {
+          "file": "characters/construction_worker/parts/torso.svg",
+          "pivot": {
+            "x": 256,
+            "y": 496
+          },
+          "zIndex": 10
+        },
+        "head": {
+          "file": "characters/construction_worker/parts/head.svg",
+          "pivot": {
+            "x": 256,
+            "y": 286
+          },
+          "zIndex": 11
+        },
+        "mouth": {
+          "file": "characters/construction_worker/parts/mouth.svg",
+          "pivot": {
+            "x": 256,
+            "y": 244
+          },
+          "zIndex": 12
+        },
+        "hat": {
+          "file": "characters/construction_worker/parts/hat.svg",
+          "pivot": {
+            "x": 256,
+            "y": 152
+          },
+          "zIndex": 13
+        },
+        "upperArmR": {
+          "file": "characters/construction_worker/parts/upperArmR.svg",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "zIndex": 14
+        },
+        "lowerArmR": {
+          "file": "characters/construction_worker/parts/lowerArmR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 404
+          },
+          "zIndex": 15
+        },
+        "handR": {
+          "file": "characters/construction_worker/parts/handR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 476
+          },
+          "zIndex": 16
+        },
+        "prop": {
+          "file": "characters/construction_worker/parts/prop.svg",
+          "pivot": {
+            "x": 363,
+            "y": 492
+          },
+          "zIndex": 17
+        }
+      },
+      "variants": [
+        {
+          "id": "classic",
+          "name": "Hi-Vis Orange",
+          "preview": "characters/construction_worker/variants/classic.svg",
+          "colors": {
+            "torso": "#F97316",
+            "sleeve": "#F59E0B",
+            "pants": "#1D4ED8",
+            "accent": "#A3E635"
+          }
+        },
+        {
+          "id": "yellow",
+          "name": "Solar Yellow",
+          "preview": "characters/construction_worker/variants/yellow.svg",
+          "colors": {
+            "torso": "#EAB308",
+            "sleeve": "#CA8A04",
+            "pants": "#334155",
+            "accent": "#FDE047"
+          }
+        },
+        {
+          "id": "denim",
+          "name": "Heavy Denim",
+          "preview": "characters/construction_worker/variants/denim.svg",
+          "colors": {
+            "torso": "#0EA5E9",
+            "sleeve": "#0284C7",
+            "pants": "#1E3A8A",
+            "accent": "#FB923C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "profession": "teacher",
+      "category": "Education",
+      "tags": [
+        "teacher",
+        "school",
+        "glasses",
+        "cardigan",
+        "book",
+        "classroom"
+      ],
+      "description": "Warm teacher wearing round glasses, a green cardigan, and holding a textbook.",
+      "status": "ready",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "book",
+      "preview": "characters/teacher/preview.png",
+      "fullSvg": "characters/teacher/full.svg",
+      "parts": {
+        "hair": {
+          "file": "characters/teacher/parts/hair.svg",
+          "pivot": {
+            "x": 256,
+            "y": 200
+          },
+          "zIndex": 0
+        },
+        "upperLegL": {
+          "file": "characters/teacher/parts/upperLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 504
+          },
+          "zIndex": 1
+        },
+        "lowerLegL": {
+          "file": "characters/teacher/parts/lowerLegL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 602
+          },
+          "zIndex": 2
+        },
+        "footL": {
+          "file": "characters/teacher/parts/footL.svg",
+          "pivot": {
+            "x": 222,
+            "y": 714
+          },
+          "zIndex": 3
+        },
+        "upperLegR": {
+          "file": "characters/teacher/parts/upperLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 504
+          },
+          "zIndex": 4
+        },
+        "lowerLegR": {
+          "file": "characters/teacher/parts/lowerLegR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 602
+          },
+          "zIndex": 5
+        },
+        "footR": {
+          "file": "characters/teacher/parts/footR.svg",
+          "pivot": {
+            "x": 290,
+            "y": 714
+          },
+          "zIndex": 6
+        },
+        "upperArmL": {
+          "file": "characters/teacher/parts/upperArmL.svg",
+          "pivot": {
+            "x": 162,
+            "y": 334
+          },
+          "zIndex": 7
+        },
+        "lowerArmL": {
+          "file": "characters/teacher/parts/lowerArmL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 404
+          },
+          "zIndex": 8
+        },
+        "handL": {
+          "file": "characters/teacher/parts/handL.svg",
+          "pivot": {
+            "x": 149,
+            "y": 476
+          },
+          "zIndex": 9
+        },
+        "torso": {
+          "file": "characters/teacher/parts/torso.svg",
+          "pivot": {
+            "x": 256,
+            "y": 496
+          },
+          "zIndex": 10
+        },
+        "head": {
+          "file": "characters/teacher/parts/head.svg",
+          "pivot": {
+            "x": 256,
+            "y": 286
+          },
+          "zIndex": 11
+        },
+        "mouth": {
+          "file": "characters/teacher/parts/mouth.svg",
+          "pivot": {
+            "x": 256,
+            "y": 244
+          },
+          "zIndex": 12
+        },
+        "hat": {
+          "file": "characters/teacher/parts/hat.svg",
+          "pivot": {
+            "x": 256,
+            "y": 152
+          },
+          "zIndex": 13
+        },
+        "upperArmR": {
+          "file": "characters/teacher/parts/upperArmR.svg",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "zIndex": 14
+        },
+        "lowerArmR": {
+          "file": "characters/teacher/parts/lowerArmR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 404
+          },
+          "zIndex": 15
+        },
+        "handR": {
+          "file": "characters/teacher/parts/handR.svg",
+          "pivot": {
+            "x": 363,
+            "y": 476
+          },
+          "zIndex": 16
+        },
+        "prop": {
+          "file": "characters/teacher/parts/prop.svg",
+          "pivot": {
+            "x": 363,
+            "y": 492
+          },
+          "zIndex": 17
+        }
+      },
+      "variants": [
+        {
+          "id": "classic",
+          "name": "Forest Green",
+          "preview": "characters/teacher/variants/classic.svg",
+          "colors": {
+            "torso": "#16A34A",
+            "sleeve": "#16A34A",
+            "pants": "#475569",
+            "accent": "#FEF3C7"
+          }
+        },
+        {
+          "id": "burgundy",
+          "name": "Berry Cardigan",
+          "preview": "characters/teacher/variants/burgundy.svg",
+          "colors": {
+            "torso": "#BE123C",
+            "sleeve": "#BE123C",
+            "pants": "#334155",
+            "accent": "#FFE4E6"
+          }
+        },
+        {
+          "id": "mustard",
+          "name": "Mustard Knit",
+          "preview": "characters/teacher/variants/mustard.svg",
+          "colors": {
+            "torso": "#CA8A04",
+            "sleeve": "#CA8A04",
+            "pants": "#1E293B",
+            "accent": "#FEF9C3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "profession": "nurse",
+      "category": "Healthcare",
+      "tags": [
+        "nurse",
+        "healthcare",
+        "medical chart"
+      ],
+      "description": "Nurse \u2014 Scrubs & medical cap (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "medical chart",
+      "preview": "characters/nurse/preview.png",
+      "fullSvg": "characters/nurse/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "chef",
+      "name": "Chef",
+      "profession": "chef",
+      "category": "Hospitality",
+      "tags": [
+        "chef",
+        "hospitality",
+        "wooden spoon"
+      ],
+      "description": "Chef \u2014 White toque hat & apron (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "wooden spoon",
+      "preview": "characters/chef/preview.png",
+      "fullSvg": "characters/chef/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "police_officer",
+      "name": "Police Officer",
+      "profession": "police_officer",
+      "category": "Public Safety",
+      "tags": [
+        "police officer",
+        "public safety",
+        "badge"
+      ],
+      "description": "Police Officer \u2014 Navy uniform & peaked cap (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "badge",
+      "preview": "characters/police_officer/preview.png",
+      "fullSvg": "characters/police_officer/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "firefighter",
+      "name": "Firefighter",
+      "profession": "firefighter",
+      "category": "Public Safety",
+      "tags": [
+        "firefighter",
+        "public safety",
+        "fire hose"
+      ],
+      "description": "Firefighter \u2014 Red helmet & turnout coat (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "fire hose",
+      "preview": "characters/firefighter/preview.png",
+      "fullSvg": "characters/firefighter/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "profession": "farmer",
+      "category": "Agriculture",
+      "tags": [
+        "farmer",
+        "agriculture",
+        "pitchfork"
+      ],
+      "description": "Farmer \u2014 Straw hat & denim overalls (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "pitchfork",
+      "preview": "characters/farmer/preview.png",
+      "fullSvg": "characters/farmer/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "profession": "pilot",
+      "category": "Aviation",
+      "tags": [
+        "pilot",
+        "aviation",
+        "flight bag"
+      ],
+      "description": "Pilot \u2014 Captain cap & epaulettes (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "flight bag",
+      "preview": "characters/pilot/preview.png",
+      "fullSvg": "characters/pilot/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "scientist",
+      "name": "Scientist",
+      "profession": "scientist",
+      "category": "Science",
+      "tags": [
+        "scientist",
+        "science",
+        "beaker"
+      ],
+      "description": "Scientist \u2014 Lab coat & safety goggles (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "beaker",
+      "preview": "characters/scientist/preview.png",
+      "fullSvg": "characters/scientist/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "businessperson",
+      "name": "Businessperson",
+      "profession": "businessperson",
+      "category": "Business & Law",
+      "tags": [
+        "businessperson",
+        "business & law",
+        "laptop"
+      ],
+      "description": "Businessperson \u2014 Blazer & laptop bag (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "laptop",
+      "preview": "characters/businessperson/preview.png",
+      "fullSvg": "characters/businessperson/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "mechanic",
+      "name": "Mechanic",
+      "profession": "mechanic",
+      "category": "Trades",
+      "tags": [
+        "mechanic",
+        "trades",
+        "wrench"
+      ],
+      "description": "Mechanic \u2014 Blue jumpsuit & cap (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "wrench",
+      "preview": "characters/mechanic/preview.png",
+      "fullSvg": "characters/mechanic/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "delivery_person",
+      "name": "Delivery Person",
+      "profession": "delivery_person",
+      "category": "Logistics",
+      "tags": [
+        "delivery person",
+        "logistics",
+        "parcel box"
+      ],
+      "description": "Delivery Person \u2014 Cap & courier polo (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "parcel box",
+      "preview": "characters/delivery_person/preview.png",
+      "fullSvg": "characters/delivery_person/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "artist",
+      "name": "Artist",
+      "profession": "artist",
+      "category": "Creative",
+      "tags": [
+        "artist",
+        "creative",
+        "palette"
+      ],
+      "description": "Artist \u2014 Beret & paint smock (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "palette",
+      "preview": "characters/artist/preview.png",
+      "fullSvg": "characters/artist/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "driver",
+      "name": "Driver",
+      "profession": "driver",
+      "category": "Logistics",
+      "tags": [
+        "driver",
+        "logistics",
+        "steering wheel"
+      ],
+      "description": "Driver \u2014 Cap & driving vest (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "steering wheel",
+      "preview": "characters/driver/preview.png",
+      "fullSvg": "characters/driver/full.svg",
+      "parts": {},
+      "variants": []
+    },
+    {
+      "id": "shopkeeper",
+      "name": "Shopkeeper",
+      "profession": "shopkeeper",
+      "category": "Retail",
+      "tags": [
+        "shopkeeper",
+        "retail",
+        "shopping basket"
+      ],
+      "description": "Shopkeeper \u2014 Striped apron (data slot ready for SVG drop-in).",
+      "status": "planned",
+      "canvas": {
+        "width": 512,
+        "height": 768,
+        "baselineY": 740
+      },
+      "defaultFacing": "right",
+      "signatureProp": "shopping basket",
+      "preview": "characters/shopkeeper/preview.png",
+      "fullSvg": "characters/shopkeeper/full.svg",
+      "parts": {},
+      "variants": []
+    }
+  ]
+}

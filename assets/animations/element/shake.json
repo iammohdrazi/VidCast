@@ -1,0 +1,25 @@
+{
+  "id": "shake",
+  "name": "Shake",
+  "duration": 0.5,
+  "loop": true,
+  "easing": "linear",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetX": 0
+    },
+    {
+      "time": 0.25,
+      "offsetX": -10
+    },
+    {
+      "time": 0.75,
+      "offsetX": 10
+    },
+    {
+      "time": 1,
+      "offsetX": 0
+    }
+  ]
+}

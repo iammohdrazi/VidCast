@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "animations": [
+    {
+      "id": "fade_in",
+      "name": "Fade In",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/fade_in.json"
+    },
+    {
+      "id": "fade_out",
+      "name": "Fade Out",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/fade_out.json"
+    },
+    {
+      "id": "pop",
+      "name": "Pop In",
+      "duration": 0.6,
+      "loop": false,
+      "file": "animations/element/pop.json"
+    },
+    {
+      "id": "slide_in_left",
+      "name": "Slide In Left",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/slide_in_left.json"
+    },
+    {
+      "id": "slide_in_right",
+      "name": "Slide In Right",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/slide_in_right.json"
+    },
+    {
+      "id": "slide_in_up",
+      "name": "Slide In Up",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/slide_in_up.json"
+    },
+    {
+      "id": "slide_in_down",
+      "name": "Slide In Down",
+      "duration": 0.8,
+      "loop": false,
+      "file": "animations/element/slide_in_down.json"
+    },
+    {
+      "id": "bounce",
+      "name": "Bounce",
+      "duration": 1.0,
+      "loop": true,
+      "file": "animations/element/bounce.json"
+    },
+    {
+      "id": "spin",
+      "name": "Spin",
+      "duration": 2.0,
+      "loop": true,
+      "file": "animations/element/spin.json"
+    },
+    {
+      "id": "float",
+      "name": "Float",
+      "duration": 2.4,
+      "loop": true,
+      "file": "animations/element/float.json"
+    },
+    {
+      "id": "shake",
+      "name": "Shake",
+      "duration": 0.5,
+      "loop": true,
+      "file": "animations/element/shake.json"
+    },
+    {
+      "id": "grow",
+      "name": "Grow",
+      "duration": 1.0,
+      "loop": false,
+      "file": "animations/element/grow.json"
+    },
+    {
+      "id": "shrink",
+      "name": "Shrink",
+      "duration": 1.0,
+      "loop": false,
+      "file": "animations/element/shrink.json"
+    },
+    {
+      "id": "move_path",
+      "name": "Move Along Path",
+      "duration": 2.5,
+      "loop": true,
+      "file": "animations/element/move_path.json"
+    },
+    {
+      "id": "drive_across",
+      "name": "Drive Across (Wheels)",
+      "duration": 4.0,
+      "loop": true,
+      "file": "animations/element/drive_across.json"
+    }
+  ]
+}

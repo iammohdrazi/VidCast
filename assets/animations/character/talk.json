@@ -1,0 +1,80 @@
+{
+  "id": "talk",
+  "name": "Talk",
+  "category": "expression",
+  "duration": 0.8,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "mouth": {
+          "scaleY": 0.35
+        },
+        "head": {
+          "rotation": -2
+        },
+        "upperArmR": {
+          "rotation": -18
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "mouth": {
+          "scaleY": 1.45
+        },
+        "head": {
+          "rotation": 2
+        },
+        "upperArmR": {
+          "rotation": -32
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "mouth": {
+          "scaleY": 0.55
+        },
+        "head": {
+          "rotation": -1
+        },
+        "upperArmR": {
+          "rotation": -22
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "mouth": {
+          "scaleY": 1.6
+        },
+        "head": {
+          "rotation": 3
+        },
+        "upperArmR": {
+          "rotation": -36
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "mouth": {
+          "scaleY": 0.35
+        },
+        "head": {
+          "rotation": -2
+        },
+        "upperArmR": {
+          "rotation": -18
+        }
+      }
+    }
+  ]
+}

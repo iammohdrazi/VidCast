@@ -1,0 +1,73 @@
+{
+  "id": "carry",
+  "name": "Carry Object",
+  "category": "action",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 62
+        },
+        "lowerArmL": {
+          "rotation": 18
+        },
+        "upperArmR": {
+          "rotation": -62
+        },
+        "lowerArmR": {
+          "rotation": -18
+        },
+        "prop": {
+          "y": -14
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmL": {
+          "rotation": 58
+        },
+        "lowerArmL": {
+          "rotation": 14
+        },
+        "upperArmR": {
+          "rotation": -58
+        },
+        "lowerArmR": {
+          "rotation": -14
+        },
+        "torso": {
+          "y": -5
+        },
+        "prop": {
+          "y": -20
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 62
+        },
+        "lowerArmL": {
+          "rotation": 18
+        },
+        "upperArmR": {
+          "rotation": -62
+        },
+        "lowerArmR": {
+          "rotation": -18
+        },
+        "prop": {
+          "y": -14
+        }
+      }
+    }
+  ]
+}

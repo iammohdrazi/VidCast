@@ -1,0 +1,85 @@
+{
+  "id": "laugh",
+  "name": "Laugh",
+  "category": "expression",
+  "duration": 0.7,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "head": {
+          "rotation": -10,
+          "y": -4
+        },
+        "torso": {
+          "y": -6
+        },
+        "mouth": {
+          "scaleY": 1.7
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "head": {
+          "rotation": 6,
+          "y": 4
+        },
+        "torso": {
+          "y": 4
+        },
+        "mouth": {
+          "scaleY": 1.1
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "head": {
+          "rotation": -10,
+          "y": -4
+        },
+        "torso": {
+          "y": -6
+        },
+        "mouth": {
+          "scaleY": 1.8
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "head": {
+          "rotation": 6,
+          "y": 4
+        },
+        "torso": {
+          "y": 4
+        },
+        "mouth": {
+          "scaleY": 1.1
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "head": {
+          "rotation": -10,
+          "y": -4
+        },
+        "torso": {
+          "y": -6
+        },
+        "mouth": {
+          "scaleY": 1.7
+        }
+      }
+    }
+  ]
+}

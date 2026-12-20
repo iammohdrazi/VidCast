@@ -1,0 +1,98 @@
+name: Release Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump type'
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      release_notes:
+        description: 'Optional extra release notes'
+        required: false
+        type: string
+        default: ''
+      prerelease:
+        description: 'Mark as prerelease'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vidcast-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Compute and bump version
+        id: version
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $parts = $pkg.version.Split('.')
+          $major = [int]$parts[0]
+          $minor = [int]$parts[1]
+          $patch = [int]$parts[2]
+          switch ("${{ inputs.bump }}") {
+            "major" { $major++; $minor = 0; $patch = 0 }
+            "minor" { $minor++; $patch = 0 }
+            default { $patch++ }
+          }
+          $newVer = "$major.$minor.$patch"
+          npm version $newVer --no-git-tag-version | Out-Null
+          "version=$newVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=v$newVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Build and package Windows NSIS installer
+        run: npm run package:win
+
+      - name: Commit version bump and push tag
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(release): ${{ steps.version.outputs.tag }}"
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin main --tags
+
+      - name: Create GitHub Release and upload installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.version.outputs.tag }}"
+          $pre = if ("${{ inputs.prerelease }}" -eq "true") { "--prerelease" } else { "" }
+          $notes = "${{ inputs.release_notes }}"
+          $files = Get-ChildItem release -Include "*.exe","*.blockmap","latest.yml" -File | ForEach-Object { $_.FullName }
+          gh release create $tag $files --generate-notes --notes "$notes" $pre

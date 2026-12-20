@@ -1,0 +1,55 @@
+{
+  "id": "nod",
+  "name": "Nod Yes",
+  "category": "expression",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "head": {
+          "y": 0,
+          "rotation": -4
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "head": {
+          "y": 10,
+          "rotation": 8
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "head": {
+          "y": 0,
+          "rotation": -4
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "head": {
+          "y": 10,
+          "rotation": 8
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "head": {
+          "y": 0,
+          "rotation": -4
+        }
+      }
+    }
+  ]
+}

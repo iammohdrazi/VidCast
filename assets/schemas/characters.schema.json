@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidCast Characters Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "characters"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "profession",
+          "status",
+          "canvas",
+          "parts",
+          "variants"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profession": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "planned"
+            ]
+          },
+          "canvas": {
+            "type": "object",
+            "required": [
+              "width",
+              "height",
+              "baselineY"
+            ]
+          },
+          "parts": {
+            "type": "object"
+          },
+          "variants": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "raise_hand",
+  "name": "Raise Hand",
+  "category": "gesture",
+  "duration": 1.2,
+  "loop": false,
+  "easing": "easeOutCubic",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": 0
+        },
+        "lowerArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.35,
+      "parts": {
+        "upperArmR": {
+          "rotation": -160
+        },
+        "lowerArmR": {
+          "rotation": -8
+        },
+        "head": {
+          "y": -4
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -160
+        },
+        "lowerArmR": {
+          "rotation": -8
+        },
+        "head": {
+          "y": -4
+        }
+      }
+    }
+  ]
+}

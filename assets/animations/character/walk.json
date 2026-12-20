@@ -1,0 +1,144 @@
+{
+  "id": "walk",
+  "name": "Walk",
+  "category": "locomotion",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "linear",
+  "locomotion": {
+    "strideLength": 140,
+    "cyclesPerSecond": 1.0
+  },
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperLegL": {
+          "rotation": 28
+        },
+        "lowerLegL": {
+          "rotation": -10
+        },
+        "upperLegR": {
+          "rotation": -28
+        },
+        "lowerLegR": {
+          "rotation": 12
+        },
+        "upperArmL": {
+          "rotation": -24
+        },
+        "upperArmR": {
+          "rotation": 24
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "torso": {
+          "y": -8
+        },
+        "upperLegL": {
+          "rotation": 0
+        },
+        "lowerLegL": {
+          "rotation": -6
+        },
+        "upperLegR": {
+          "rotation": 0
+        },
+        "lowerLegR": {
+          "rotation": -18
+        },
+        "upperArmL": {
+          "rotation": 0
+        },
+        "upperArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperLegL": {
+          "rotation": -28
+        },
+        "lowerLegL": {
+          "rotation": 12
+        },
+        "upperLegR": {
+          "rotation": 28
+        },
+        "lowerLegR": {
+          "rotation": -10
+        },
+        "upperArmL": {
+          "rotation": 24
+        },
+        "upperArmR": {
+          "rotation": -24
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "torso": {
+          "y": -8
+        },
+        "upperLegL": {
+          "rotation": 0
+        },
+        "lowerLegL": {
+          "rotation": -18
+        },
+        "upperLegR": {
+          "rotation": 0
+        },
+        "lowerLegR": {
+          "rotation": -6
+        },
+        "upperArmL": {
+          "rotation": 0
+        },
+        "upperArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperLegL": {
+          "rotation": 28
+        },
+        "lowerLegL": {
+          "rotation": -10
+        },
+        "upperLegR": {
+          "rotation": -28
+        },
+        "lowerLegR": {
+          "rotation": 12
+        },
+        "upperArmL": {
+          "rotation": -24
+        },
+        "upperArmR": {
+          "rotation": 24
+        }
+      }
+    }
+  ]
+}

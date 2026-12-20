@@ -1,0 +1,52 @@
+{
+  "id": "work_writing",
+  "name": "Work: Writing",
+  "category": "work",
+  "duration": 0.9,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -52
+        },
+        "lowerArmR": {
+          "rotation": -25
+        },
+        "head": {
+          "rotation": 10
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmR": {
+          "rotation": -58
+        },
+        "lowerArmR": {
+          "rotation": -16
+        },
+        "head": {
+          "rotation": 12
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -52
+        },
+        "lowerArmR": {
+          "rotation": -25
+        },
+        "head": {
+          "rotation": 10
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "sad",
+  "name": "Sad",
+  "category": "expression",
+  "duration": 2.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "head": {
+          "y": 14,
+          "rotation": -8
+        },
+        "torso": {
+          "y": 8,
+          "rotation": 4
+        },
+        "upperArmL": {
+          "rotation": 4
+        },
+        "upperArmR": {
+          "rotation": -4
+        },
+        "mouth": {
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "head": {
+          "y": 18,
+          "rotation": -10
+        },
+        "torso": {
+          "y": 12,
+          "rotation": 6
+        },
+        "mouth": {
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "head": {
+          "y": 14,
+          "rotation": -8
+        },
+        "torso": {
+          "y": 8,
+          "rotation": 4
+        },
+        "mouth": {
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}

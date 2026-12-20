@@ -1,0 +1,149 @@
+{
+  "id": "run",
+  "name": "Run",
+  "category": "locomotion",
+  "duration": 0.6,
+  "loop": true,
+  "easing": "linear",
+  "locomotion": {
+    "strideLength": 210,
+    "cyclesPerSecond": 1.65
+  },
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "rotation": 12,
+          "y": -6
+        },
+        "upperLegL": {
+          "rotation": 48
+        },
+        "lowerLegL": {
+          "rotation": -32
+        },
+        "upperLegR": {
+          "rotation": -44
+        },
+        "lowerLegR": {
+          "rotation": -22
+        },
+        "upperArmL": {
+          "rotation": -48
+        },
+        "upperArmR": {
+          "rotation": 48
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "torso": {
+          "rotation": 12,
+          "y": -20
+        },
+        "upperLegL": {
+          "rotation": 0
+        },
+        "lowerLegL": {
+          "rotation": -14
+        },
+        "upperLegR": {
+          "rotation": 0
+        },
+        "lowerLegR": {
+          "rotation": -38
+        },
+        "upperArmL": {
+          "rotation": 0
+        },
+        "upperArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "torso": {
+          "rotation": 12,
+          "y": -6
+        },
+        "upperLegL": {
+          "rotation": -44
+        },
+        "lowerLegL": {
+          "rotation": -22
+        },
+        "upperLegR": {
+          "rotation": 48
+        },
+        "lowerLegR": {
+          "rotation": -32
+        },
+        "upperArmL": {
+          "rotation": 48
+        },
+        "upperArmR": {
+          "rotation": -48
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "torso": {
+          "rotation": 12,
+          "y": -20
+        },
+        "upperLegL": {
+          "rotation": 0
+        },
+        "lowerLegL": {
+          "rotation": -38
+        },
+        "upperLegR": {
+          "rotation": 0
+        },
+        "lowerLegR": {
+          "rotation": -14
+        },
+        "upperArmL": {
+          "rotation": 0
+        },
+        "upperArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "rotation": 12,
+          "y": -6
+        },
+        "upperLegL": {
+          "rotation": 48
+        },
+        "lowerLegL": {
+          "rotation": -32
+        },
+        "upperLegR": {
+          "rotation": -44
+        },
+        "lowerLegR": {
+          "rotation": -22
+        },
+        "upperArmL": {
+          "rotation": -48
+        },
+        "upperArmR": {
+          "rotation": 48
+        }
+      }
+    }
+  ]
+}

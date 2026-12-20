@@ -1,0 +1,61 @@
+{
+  "id": "clap",
+  "name": "Clap",
+  "category": "gesture",
+  "duration": 0.6,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 45
+        },
+        "lowerArmL": {
+          "rotation": 40
+        },
+        "upperArmR": {
+          "rotation": -45
+        },
+        "lowerArmR": {
+          "rotation": -40
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmL": {
+          "rotation": 72
+        },
+        "lowerArmL": {
+          "rotation": 65
+        },
+        "upperArmR": {
+          "rotation": -72
+        },
+        "lowerArmR": {
+          "rotation": -65
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 45
+        },
+        "lowerArmL": {
+          "rotation": 40
+        },
+        "upperArmR": {
+          "rotation": -45
+        },
+        "lowerArmR": {
+          "rotation": -40
+        }
+      }
+    }
+  ]
+}

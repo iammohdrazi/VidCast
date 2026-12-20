@@ -1,0 +1,17 @@
+{
+  "id": "fade_out",
+  "name": "Fade Out",
+  "duration": 0.8,
+  "loop": false,
+  "easing": "easeInCubic",
+  "keyframes": [
+    {
+      "time": 0,
+      "opacity": 1
+    },
+    {
+      "time": 1,
+      "opacity": 0
+    }
+  ]
+}

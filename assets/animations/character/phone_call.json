@@ -1,0 +1,61 @@
+{
+  "id": "phone_call",
+  "name": "Phone Call",
+  "category": "action",
+  "duration": 1.6,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -110
+        },
+        "lowerArmR": {
+          "rotation": -85
+        },
+        "head": {
+          "rotation": -6
+        },
+        "mouth": {
+          "scaleY": 0.6
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmR": {
+          "rotation": -112
+        },
+        "lowerArmR": {
+          "rotation": -88
+        },
+        "head": {
+          "rotation": -2
+        },
+        "mouth": {
+          "scaleY": 1.4
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -110
+        },
+        "lowerArmR": {
+          "rotation": -85
+        },
+        "head": {
+          "rotation": -6
+        },
+        "mouth": {
+          "scaleY": 0.6
+        }
+      }
+    }
+  ]
+}

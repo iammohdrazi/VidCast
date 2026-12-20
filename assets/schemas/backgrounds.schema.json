@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidCast Backgrounds Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "backgrounds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "backgrounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "type",
+          "file",
+          "layers"
+        ]
+      }
+    }
+  }
+}

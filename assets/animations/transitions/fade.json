@@ -1,0 +1,7 @@
+{
+  "id": "fade",
+  "name": "Fade to Black",
+  "duration": 0.6,
+  "easing": "easeInOutCubic",
+  "effect": "fade"
+}

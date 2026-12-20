@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "1.0.0",
+  "elements": [
+    {
+      "id": "tree",
+      "name": "Oak Tree",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "nature"
+      ],
+      "file": "elements/nature/tree.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 200,
+        "height": 260
+      }
+    },
+    {
+      "id": "pine_tree",
+      "name": "Pine Tree",
+      "category": "nature",
+      "tags": [
+        "pine tree",
+        "nature"
+      ],
+      "file": "elements/nature/pine_tree.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 180,
+        "height": 260
+      }
+    },
+    {
+      "id": "bush",
+      "name": "Bush",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "nature"
+      ],
+      "file": "elements/nature/bush.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 180,
+        "height": 100
+      }
+    },
+    {
+      "id": "flower",
+      "name": "Flower",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "nature"
+      ],
+      "file": "elements/nature/flower.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 96,
+        "height": 128
+      }
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "category": "nature",
+      "tags": [
+        "rock",
+        "nature"
+      ],
+      "file": "elements/nature/rock.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 140,
+        "height": 90
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "category": "nature",
+      "tags": [
+        "cloud",
+        "nature"
+      ],
+      "file": "elements/nature/cloud.svg",
+      "defaultLayer": "background",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 220,
+        "height": 110
+      }
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "category": "nature",
+      "tags": [
+        "sun",
+        "nature"
+      ],
+      "file": "elements/nature/sun.svg",
+      "defaultLayer": "background",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 140,
+        "height": 140
+      }
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "category": "nature",
+      "tags": [
+        "moon",
+        "nature"
+      ],
+      "file": "elements/nature/moon.svg",
+      "defaultLayer": "background",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "building",
+      "name": "Office Building",
+      "category": "city",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "file": "elements/city/building.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 200,
+        "height": 320
+      }
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "category": "city",
+      "tags": [
+        "house",
+        "city"
+      ],
+      "file": "elements/city/house.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 220,
+        "height": 200
+      }
+    },
+    {
+      "id": "road",
+      "name": "Road Strip",
+      "category": "city",
+      "tags": [
+        "road",
+        "city"
+      ],
+      "file": "elements/city/road.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 320,
+        "height": 90
+      }
+    },
+    {
+      "id": "sidewalk",
+      "name": "Sidewalk",
+      "category": "city",
+      "tags": [
+        "sidewalk",
+        "city"
+      ],
+      "file": "elements/city/sidewalk.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 320,
+        "height": 60
+      }
+    },
+    {
+      "id": "street_pole",
+      "name": "Street Pole",
+      "category": "city",
+      "tags": [
+        "street pole",
+        "city"
+      ],
+      "file": "elements/city/street_pole.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 110,
+        "height": 260
+      }
+    },
+    {
+      "id": "traffic_light",
+      "name": "Traffic Light",
+      "category": "city",
+      "tags": [
+        "traffic light",
+        "city"
+      ],
+      "file": "elements/city/traffic_light.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 100,
+        "height": 240
+      }
+    },
+    {
+      "id": "bench",
+      "name": "Park Bench",
+      "category": "city",
+      "tags": [
+        "bench",
+        "city"
+      ],
+      "file": "elements/city/bench.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 180,
+        "height": 100
+      }
+    },
+    {
+      "id": "sign",
+      "name": "Road Sign",
+      "category": "city",
+      "tags": [
+        "sign",
+        "city"
+      ],
+      "file": "elements/city/sign.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 180
+      }
+    },
+    {
+      "id": "fence",
+      "name": "Wooden Fence",
+      "category": "city",
+      "tags": [
+        "fence",
+        "city"
+      ],
+      "file": "elements/city/fence.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 240,
+        "height": 100
+      }
+    },
+    {
+      "id": "car",
+      "name": "Sedan Car",
+      "category": "vehicles",
+      "tags": [
+        "car",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/car.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": true,
+      "size": {
+        "width": 260,
+        "height": 130
+      }
+    },
+    {
+      "id": "bus",
+      "name": "City Bus",
+      "category": "vehicles",
+      "tags": [
+        "bus",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/bus.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": true,
+      "size": {
+        "width": 320,
+        "height": 150
+      }
+    },
+    {
+      "id": "truck",
+      "name": "Delivery Truck",
+      "category": "vehicles",
+      "tags": [
+        "truck",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/truck.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": true,
+      "size": {
+        "width": 300,
+        "height": 150
+      }
+    },
+    {
+      "id": "bike",
+      "name": "Bicycle",
+      "category": "vehicles",
+      "tags": [
+        "bike",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/bike.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": true,
+      "size": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "plane",
+      "name": "Airplane",
+      "category": "vehicles",
+      "tags": [
+        "plane",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/plane.svg",
+      "defaultLayer": "background",
+      "movesWithGround": false,
+      "isVehicle": true,
+      "size": {
+        "width": 280,
+        "height": 120
+      }
+    },
+    {
+      "id": "train",
+      "name": "Train Car",
+      "category": "vehicles",
+      "tags": [
+        "train",
+        "vehicles"
+      ],
+      "file": "elements/vehicles/train.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": true,
+      "size": {
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "desk",
+      "name": "Desk",
+      "category": "indoor",
+      "tags": [
+        "desk",
+        "indoor"
+      ],
+      "file": "elements/indoor/desk.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 220,
+        "height": 130
+      }
+    },
+    {
+      "id": "chair",
+      "name": "Chair",
+      "category": "indoor",
+      "tags": [
+        "chair",
+        "indoor"
+      ],
+      "file": "elements/indoor/chair.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 110,
+        "height": 150
+      }
+    },
+    {
+      "id": "sofa",
+      "name": "Sofa",
+      "category": "indoor",
+      "tags": [
+        "sofa",
+        "indoor"
+      ],
+      "file": "elements/indoor/sofa.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 240,
+        "height": 120
+      }
+    },
+    {
+      "id": "bed",
+      "name": "Bed",
+      "category": "indoor",
+      "tags": [
+        "bed",
+        "indoor"
+      ],
+      "file": "elements/indoor/bed.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "category": "indoor",
+      "tags": [
+        "table",
+        "indoor"
+      ],
+      "file": "elements/indoor/table.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 200,
+        "height": 120
+      }
+    },
+    {
+      "id": "shelf",
+      "name": "Bookshelf",
+      "category": "indoor",
+      "tags": [
+        "shelf",
+        "indoor"
+      ],
+      "file": "elements/indoor/shelf.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 150,
+        "height": 220
+      }
+    },
+    {
+      "id": "computer",
+      "name": "Desktop Computer",
+      "category": "indoor",
+      "tags": [
+        "computer",
+        "indoor"
+      ],
+      "file": "elements/indoor/computer.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 160,
+        "height": 140
+      }
+    },
+    {
+      "id": "hospital_bed",
+      "name": "Hospital Bed",
+      "category": "workplaces",
+      "tags": [
+        "hospital bed",
+        "workplaces"
+      ],
+      "file": "elements/workplaces/hospital_bed.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "whiteboard",
+      "name": "Whiteboard",
+      "category": "workplaces",
+      "tags": [
+        "whiteboard",
+        "workplaces"
+      ],
+      "file": "elements/workplaces/whiteboard.svg",
+      "defaultLayer": "midground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 240,
+        "height": 160
+      }
+    },
+    {
+      "id": "traffic_cone",
+      "name": "Traffic Cone",
+      "category": "workplaces",
+      "tags": [
+        "traffic cone",
+        "workplaces"
+      ],
+      "file": "elements/workplaces/traffic_cone.svg",
+      "defaultLayer": "ground",
+      "movesWithGround": true,
+      "isVehicle": false,
+      "size": {
+        "width": 90,
+        "height": 110
+      }
+    },
+    {
+      "id": "hardhat_pile",
+      "name": "Safety Helmet",
+      "category": "workplaces",
+      "tags": [
+        "hardhat pile",
+        "workplaces"
+      ],
+      "file": "elements/workplaces/hardhat_pile.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 80
+      }
+    },
+    {
+      "id": "cube",
+      "name": "Cube",
+      "category": "shapes",
+      "tags": [
+        "cube",
+        "shapes"
+      ],
+      "file": "elements/shapes/cube.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 120
+      }
+    },
+    {
+      "id": "sphere",
+      "name": "Sphere",
+      "category": "shapes",
+      "tags": [
+        "sphere",
+        "shapes"
+      ],
+      "file": "elements/shapes/sphere.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 120
+      }
+    },
+    {
+      "id": "arrow",
+      "name": "Right Arrow",
+      "category": "shapes",
+      "tags": [
+        "arrow",
+        "shapes"
+      ],
+      "file": "elements/shapes/arrow.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 150,
+        "height": 90
+      }
+    },
+    {
+      "id": "star",
+      "name": "Star",
+      "category": "shapes",
+      "tags": [
+        "star",
+        "shapes"
+      ],
+      "file": "elements/shapes/star.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 120
+      }
+    },
+    {
+      "id": "checkmark",
+      "name": "Checkmark",
+      "category": "icons",
+      "tags": [
+        "checkmark",
+        "icons"
+      ],
+      "file": "elements/icons/checkmark.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 110,
+        "height": 110
+      }
+    },
+    {
+      "id": "lightbulb",
+      "name": "Lightbulb Idea",
+      "category": "icons",
+      "tags": [
+        "lightbulb",
+        "icons"
+      ],
+      "file": "elements/icons/lightbulb.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 110,
+        "height": 130
+      }
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "category": "icons",
+      "tags": [
+        "heart",
+        "icons"
+      ],
+      "file": "elements/icons/heart.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 110
+      }
+    },
+    {
+      "id": "warning",
+      "name": "Warning",
+      "category": "icons",
+      "tags": [
+        "warning",
+        "icons"
+      ],
+      "file": "elements/icons/warning.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 120,
+        "height": 110
+      }
+    },
+    {
+      "id": "speech_bubble",
+      "name": "Speech Bubble",
+      "category": "bubbles",
+      "tags": [
+        "speech bubble",
+        "bubbles"
+      ],
+      "file": "elements/bubbles/speech_bubble.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 260,
+        "height": 150
+      }
+    },
+    {
+      "id": "thought_bubble",
+      "name": "Thought Bubble",
+      "category": "bubbles",
+      "tags": [
+        "thought bubble",
+        "bubbles"
+      ],
+      "file": "elements/bubbles/thought_bubble.svg",
+      "defaultLayer": "foreground",
+      "movesWithGround": false,
+      "isVehicle": false,
+      "size": {
+        "width": 260,
+        "height": 160
+      }
+    }
+  ]
+}

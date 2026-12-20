@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidCast Character Animation",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "duration",
+    "loop",
+    "easing",
+    "keyframes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "easing": {
+      "type": "string"
+    },
+    "keyframes": {
+      "type": "array",
+      "minItems": 2
+    }
+  }
+}

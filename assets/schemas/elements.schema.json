@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidCast Elements Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "elements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "file",
+          "defaultLayer",
+          "movesWithGround"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "dance_disco",
+  "name": "Dance: Disco",
+  "category": "dance",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "easeInOutQuad",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -145
+        },
+        "upperArmL": {
+          "rotation": 25
+        },
+        "torso": {
+          "rotation": -10,
+          "y": -6
+        },
+        "upperLegR": {
+          "rotation": 12
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmR": {
+          "rotation": -25
+        },
+        "upperArmL": {
+          "rotation": 145
+        },
+        "torso": {
+          "rotation": 10,
+          "y": 4
+        },
+        "upperLegL": {
+          "rotation": -12
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -145
+        },
+        "upperArmL": {
+          "rotation": 25
+        },
+        "torso": {
+          "rotation": -10,
+          "y": -6
+        },
+        "upperLegR": {
+          "rotation": 12
+        }
+      }
+    }
+  ]
+}

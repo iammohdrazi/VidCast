@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidCast Project (.vidcast)",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name",
+    "aspectRatio",
+    "fps",
+    "segments"
+  ],
+  "properties": {
+    "format": {
+      "const": "vidcast"
+    },
+    "version": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aspectRatio": {
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ]
+    },
+    "fps": {
+      "enum": [
+        24,
+        30,
+        60
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1
+    }
+  }
+}

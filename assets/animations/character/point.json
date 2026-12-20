@@ -1,0 +1,63 @@
+{
+  "id": "point",
+  "name": "Point",
+  "category": "gesture",
+  "duration": 1.4,
+  "loop": false,
+  "easing": "easeOutCubic",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": 0
+        },
+        "lowerArmR": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.3,
+      "parts": {
+        "upperArmR": {
+          "rotation": -88
+        },
+        "lowerArmR": {
+          "rotation": 0
+        },
+        "head": {
+          "rotation": 5
+        }
+      }
+    },
+    {
+      "time": 0.85,
+      "parts": {
+        "upperArmR": {
+          "rotation": -92
+        },
+        "lowerArmR": {
+          "rotation": 4
+        },
+        "head": {
+          "rotation": 5
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -88
+        },
+        "lowerArmR": {
+          "rotation": 0
+        },
+        "head": {
+          "rotation": 5
+        }
+      }
+    }
+  ]
+}

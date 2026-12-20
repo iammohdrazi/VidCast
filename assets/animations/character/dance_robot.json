@@ -1,0 +1,90 @@
+{
+  "id": "dance_robot",
+  "name": "Dance: Robot",
+  "category": "dance",
+  "duration": 1.2,
+  "loop": true,
+  "easing": "easeInOutCubic",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 90
+        },
+        "lowerArmL": {
+          "rotation": -90
+        },
+        "upperArmR": {
+          "rotation": -90
+        },
+        "lowerArmR": {
+          "rotation": 90
+        },
+        "head": {
+          "rotation": -12
+        }
+      }
+    },
+    {
+      "time": 0.33,
+      "parts": {
+        "upperArmL": {
+          "rotation": 90
+        },
+        "lowerArmL": {
+          "rotation": 0
+        },
+        "upperArmR": {
+          "rotation": -90
+        },
+        "lowerArmR": {
+          "rotation": -90
+        },
+        "head": {
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.66,
+      "parts": {
+        "upperArmL": {
+          "rotation": 0
+        },
+        "lowerArmL": {
+          "rotation": -90
+        },
+        "upperArmR": {
+          "rotation": -90
+        },
+        "lowerArmR": {
+          "rotation": 0
+        },
+        "head": {
+          "rotation": 12
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmL": {
+          "rotation": 90
+        },
+        "lowerArmL": {
+          "rotation": -90
+        },
+        "upperArmR": {
+          "rotation": -90
+        },
+        "lowerArmR": {
+          "rotation": 90
+        },
+        "head": {
+          "rotation": -12
+        }
+      }
+    }
+  ]
+}

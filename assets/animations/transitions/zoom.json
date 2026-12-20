@@ -1,0 +1,7 @@
+{
+  "id": "zoom",
+  "name": "Zoom Through",
+  "duration": 0.65,
+  "easing": "easeInOutQuad",
+  "effect": "zoom"
+}

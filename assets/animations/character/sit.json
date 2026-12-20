@@ -1,0 +1,79 @@
+{
+  "id": "sit",
+  "name": "Sit",
+  "category": "action",
+  "duration": 2.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "y": 48
+        },
+        "head": {
+          "y": 48
+        },
+        "upperLegL": {
+          "rotation": 84
+        },
+        "lowerLegL": {
+          "rotation": -84
+        },
+        "upperLegR": {
+          "rotation": 84
+        },
+        "lowerLegR": {
+          "rotation": -84
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "torso": {
+          "y": 44
+        },
+        "head": {
+          "y": 43
+        },
+        "upperLegL": {
+          "rotation": 84
+        },
+        "lowerLegL": {
+          "rotation": -84
+        },
+        "upperLegR": {
+          "rotation": 84
+        },
+        "lowerLegR": {
+          "rotation": -84
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "y": 48
+        },
+        "head": {
+          "y": 48
+        },
+        "upperLegL": {
+          "rotation": 84
+        },
+        "lowerLegL": {
+          "rotation": -84
+        },
+        "upperLegR": {
+          "rotation": 84
+        },
+        "lowerLegR": {
+          "rotation": -84
+        }
+      }
+    }
+  ]
+}

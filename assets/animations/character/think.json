@@ -1,0 +1,53 @@
+{
+  "id": "think",
+  "name": "Think",
+  "category": "expression",
+  "duration": 2.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -65
+        },
+        "lowerArmR": {
+          "rotation": -85
+        },
+        "head": {
+          "rotation": -8
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "upperArmR": {
+          "rotation": -70
+        },
+        "lowerArmR": {
+          "rotation": -88
+        },
+        "head": {
+          "rotation": -12,
+          "y": -4
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -65
+        },
+        "lowerArmR": {
+          "rotation": -85
+        },
+        "head": {
+          "rotation": -8
+        }
+      }
+    }
+  ]
+}

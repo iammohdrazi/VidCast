@@ -1,0 +1,17 @@
+{
+  "id": "grow",
+  "name": "Grow",
+  "duration": 1.0,
+  "loop": false,
+  "easing": "easeOutCubic",
+  "keyframes": [
+    {
+      "time": 0,
+      "scale": 0.4
+    },
+    {
+      "time": 1,
+      "scale": 1.25
+    }
+  ]
+}

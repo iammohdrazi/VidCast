@@ -1,0 +1,21 @@
+{
+  "id": "float",
+  "name": "Float",
+  "duration": 2.4,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetY": 0
+    },
+    {
+      "time": 0.5,
+      "offsetY": -18
+    },
+    {
+      "time": 1,
+      "offsetY": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "slide_in_up",
+  "name": "Slide In Up",
+  "duration": 0.8,
+  "loop": false,
+  "easing": "easeOutCubic",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetY": 200,
+      "opacity": 0
+    },
+    {
+      "time": 1,
+      "offsetY": 0,
+      "opacity": 1
+    }
+  ]
+}

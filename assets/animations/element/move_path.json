@@ -1,0 +1,24 @@
+{
+  "id": "move_path",
+  "name": "Move Along Path",
+  "duration": 2.5,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetX": -140,
+      "offsetY": 0
+    },
+    {
+      "time": 0.5,
+      "offsetX": 0,
+      "offsetY": -60
+    },
+    {
+      "time": 1,
+      "offsetX": 140,
+      "offsetY": 0
+    }
+  ]
+}

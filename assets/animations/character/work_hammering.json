@@ -1,0 +1,61 @@
+{
+  "id": "work_hammering",
+  "name": "Work: Hammering",
+  "category": "work",
+  "duration": 0.7,
+  "loop": true,
+  "easing": "easeInOutQuad",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -135
+        },
+        "lowerArmR": {
+          "rotation": -28
+        },
+        "prop": {
+          "rotation": -24
+        },
+        "torso": {
+          "rotation": -6
+        }
+      }
+    },
+    {
+      "time": 0.45,
+      "parts": {
+        "upperArmR": {
+          "rotation": -58
+        },
+        "lowerArmR": {
+          "rotation": 22
+        },
+        "prop": {
+          "rotation": 28
+        },
+        "torso": {
+          "rotation": 8
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "upperArmR": {
+          "rotation": -135
+        },
+        "lowerArmR": {
+          "rotation": -28
+        },
+        "prop": {
+          "rotation": -24
+        },
+        "torso": {
+          "rotation": -6
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "bounce",
+  "name": "Bounce",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "easeOutBounce",
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetY": 0
+    },
+    {
+      "time": 0.45,
+      "offsetY": -42
+    },
+    {
+      "time": 1,
+      "offsetY": 0
+    }
+  ]
+}

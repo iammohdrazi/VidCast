@@ -1,0 +1,199 @@
+{
+  "format": "vidcast",
+  "version": "1.0.0",
+  "name": "VidCast Demo — City Walk Explainer",
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "segments": [
+    {
+      "id": "seg_demo_1",
+      "name": "Scene 1 — Engineer Walking",
+      "duration": 6,
+      "backgroundId": "scrolling_city",
+      "syncWalkToBackground": true,
+      "manualScrollSpeed": null,
+      "transitionOut": {
+        "type": "cross_dissolve",
+        "duration": 0.7
+      },
+      "items": [
+        {
+          "id": "char_eng_1",
+          "kind": "character",
+          "name": "Engineer",
+          "characterId": "engineer",
+          "variantId": "classic",
+          "x": 480,
+          "y": 440,
+          "scale": 0.56,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "ground",
+          "zIndex": 10,
+          "startTime": 0,
+          "duration": 6,
+          "animations": [
+            {
+              "id": "anim_walk_1",
+              "animationId": "walk",
+              "startTime": 0,
+              "duration": 4,
+              "speed": 1,
+              "loop": true,
+              "crossfadeDuration": 0.25
+            },
+            {
+              "id": "anim_wave_1",
+              "animationId": "wave",
+              "startTime": 4,
+              "duration": 2,
+              "speed": 1,
+              "loop": true,
+              "crossfadeDuration": 0.25
+            }
+          ]
+        },
+        {
+          "id": "el_tree_1",
+          "kind": "element",
+          "name": "Oak Tree",
+          "elementId": "tree",
+          "x": 960,
+          "y": 420,
+          "scale": 0.9,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "ground",
+          "zIndex": 2,
+          "startTime": 0,
+          "duration": 6,
+          "movesWithGround": true,
+          "animationId": null,
+          "animationSpeed": 1,
+          "animationLoop": false
+        },
+        {
+          "id": "txt_intro_1",
+          "kind": "text",
+          "name": "Intro Bubble",
+          "text": "Hi! Let's tour the city!",
+          "x": 680,
+          "y": 210,
+          "scale": 1,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "foreground",
+          "zIndex": 30,
+          "startTime": 0.5,
+          "duration": 5,
+          "fontFamily": "Segoe UI, sans-serif",
+          "fontSize": 28,
+          "color": "#1e293b",
+          "bgColor": "#ffffff",
+          "effect": "pop",
+          "isSpeechBubble": true,
+          "attachedToCharacterId": "char_eng_1"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "seg_demo_2",
+      "name": "Scene 2 — Doctor at Park",
+      "duration": 5,
+      "backgroundId": "passing_forest",
+      "syncWalkToBackground": true,
+      "manualScrollSpeed": null,
+      "transitionOut": {
+        "type": "fade",
+        "duration": 0.6
+      },
+      "items": [
+        {
+          "id": "char_doc_2",
+          "kind": "character",
+          "name": "Doctor",
+          "characterId": "doctor",
+          "variantId": "scrubs_teal",
+          "x": 640,
+          "y": 440,
+          "scale": 0.56,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "ground",
+          "zIndex": 10,
+          "startTime": 0,
+          "duration": 5,
+          "animations": [
+            {
+              "id": "anim_talk_2",
+              "animationId": "talk",
+              "startTime": 0,
+              "duration": 3,
+              "speed": 1,
+              "loop": true,
+              "crossfadeDuration": 0.25
+            },
+            {
+              "id": "anim_cel_2",
+              "animationId": "celebrate",
+              "startTime": 3,
+              "duration": 2,
+              "speed": 1,
+              "loop": true,
+              "crossfadeDuration": 0.25
+            }
+          ]
+        },
+        {
+          "id": "el_car_2",
+          "kind": "element",
+          "name": "Sedan Car",
+          "elementId": "car",
+          "x": 640,
+          "y": 540,
+          "scale": 0.75,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "ground",
+          "zIndex": 5,
+          "startTime": 0,
+          "duration": 5,
+          "movesWithGround": false,
+          "animationId": "drive_across",
+          "animationSpeed": 1,
+          "animationLoop": true
+        },
+        {
+          "id": "txt_outro_2",
+          "kind": "text",
+          "name": "Outro Headline",
+          "text": "Built with VidCast!",
+          "x": 640,
+          "y": 140,
+          "scale": 1,
+          "rotation": 0,
+          "opacity": 1,
+          "flipX": false,
+          "layer": "foreground",
+          "zIndex": 40,
+          "startTime": 0,
+          "duration": 5,
+          "fontFamily": "Segoe UI, sans-serif",
+          "fontSize": 36,
+          "color": "#0f172a",
+          "bgColor": "rgba(255,255,255,0.92)",
+          "effect": "fade",
+          "isSpeechBubble": false,
+          "attachedToCharacterId": null
+        }
+      ],
+      "audio": []
+    }
+  ]
+}

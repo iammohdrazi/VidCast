@@ -1,0 +1,7 @@
+{
+  "id": "slide",
+  "name": "Slide Left",
+  "duration": 0.6,
+  "easing": "easeOutCubic",
+  "effect": "slide"
+}

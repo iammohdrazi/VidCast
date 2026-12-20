@@ -1,0 +1,20 @@
+{
+  "id": "drive_across",
+  "name": "Drive Across (Wheels)",
+  "duration": 4.0,
+  "loop": true,
+  "easing": "linear",
+  "wheelSpin": true,
+  "keyframes": [
+    {
+      "time": 0,
+      "offsetX": -520,
+      "wheelRotation": 0
+    },
+    {
+      "time": 1,
+      "offsetX": 520,
+      "wheelRotation": 1440
+    }
+  ]
+}

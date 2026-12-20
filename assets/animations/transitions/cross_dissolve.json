@@ -1,0 +1,7 @@
+{
+  "id": "cross_dissolve",
+  "name": "Cross Dissolve",
+  "duration": 0.7,
+  "easing": "easeInOutSine",
+  "effect": "cross_dissolve"
+}

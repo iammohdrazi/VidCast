@@ -1,0 +1,75 @@
+{
+  "id": "jump",
+  "name": "Jump",
+  "category": "action",
+  "duration": 0.9,
+  "loop": true,
+  "easing": "easeInOutQuad",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "y": 14
+        },
+        "upperLegL": {
+          "rotation": -16
+        },
+        "upperLegR": {
+          "rotation": 16
+        },
+        "upperArmL": {
+          "rotation": 12
+        },
+        "upperArmR": {
+          "rotation": -12
+        }
+      }
+    },
+    {
+      "time": 0.45,
+      "parts": {
+        "torso": {
+          "y": -78
+        },
+        "head": {
+          "y": -78
+        },
+        "upperArmL": {
+          "rotation": 145
+        },
+        "upperArmR": {
+          "rotation": -145
+        },
+        "upperLegL": {
+          "rotation": -12
+        },
+        "upperLegR": {
+          "rotation": 12
+        }
+      }
+    },
+    {
+      "time": 0.9,
+      "parts": {
+        "torso": {
+          "y": 14
+        },
+        "upperLegL": {
+          "rotation": -16
+        },
+        "upperLegR": {
+          "rotation": 16
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        }
+      }
+    }
+  ]
+}

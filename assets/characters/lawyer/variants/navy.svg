@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 768" width="512" height="768">
+<g id="part-hair" stroke="#1E2430" stroke-width="6" stroke-linejoin="round"><circle cx="198" cy="126" r="40" fill="#111827"/><circle cx="256" cy="112" r="44" fill="#111827"/><circle cx="314" cy="126" r="40" fill="#111827"/><circle cx="174" cy="166" r="34" fill="#111827"/><circle cx="338" cy="166" r="34" fill="#111827"/></g>
+<g id="part-upperLegL"><rect x="196" y="486" width="52" height="122" rx="26" fill="#172554" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-lowerLegL"><rect x="198" y="590" width="48" height="118" rx="24" fill="#172554" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-footL"><ellipse cx="216" cy="718" rx="40" ry="22" fill="#0F172A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-upperLegR"><rect x="264" y="486" width="52" height="122" rx="26" fill="#172554" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-lowerLegR"><rect x="266" y="590" width="48" height="118" rx="24" fill="#172554" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-footR"><ellipse cx="296" cy="718" rx="40" ry="22" fill="#0F172A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-upperArmL"><rect x="128" y="318" width="54" height="96" rx="27" fill="#1E3A8A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-lowerArmL"><rect x="124" y="394" width="50" height="86" rx="25" fill="#1E3A8A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-handL"><circle cx="149" cy="492" r="24" fill="#8D5524" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-torso"><rect x="232" y="280" width="48" height="36" rx="14" fill="#8D5524" stroke="#1E2430" stroke-width="6"/><rect x="180" y="302" width="152" height="202" rx="44" fill="#1E3A8A" stroke="#1E2430" stroke-width="6"/><polygon points="234,302 278,302 256,368" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/><polygon points="256,320 242,412 256,436 270,412" fill="#EAB308" stroke="#1E2430" stroke-width="4"/></g>
+<g id="part-head"><circle cx="164" cy="208" r="18" fill="#8D5524" stroke="#1E2430" stroke-width="6"/><circle cx="348" cy="208" r="18" fill="#8D5524" stroke="#1E2430" stroke-width="6"/><circle cx="256" cy="200" r="92" fill="#8D5524" stroke="#1E2430" stroke-width="6"/><circle cx="204" cy="226" r="11" fill="#F29E9E" opacity="0.55"/><circle cx="308" cy="226" r="11" fill="#F29E9E" opacity="0.55"/><circle cx="222" cy="204" r="8" fill="#1E2430"/><circle cx="290" cy="204" r="8" fill="#1E2430"/></g>
+<g id="part-mouth"><path d="M232 238 Q256 262 280 238" fill="none" stroke="#1E2430" stroke-width="6" stroke-linecap="round"/></g>
+<g id="part-hat"></g>
+<g id="part-upperArmR"><rect x="330" y="318" width="54" height="96" rx="27" fill="#1E3A8A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-lowerArmR"><rect x="338" y="394" width="50" height="86" rx="25" fill="#1E3A8A" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-handR"><circle cx="363" cy="492" r="24" fill="#8D5524" stroke="#1E2430" stroke-width="6"/></g>
+<g id="part-prop" stroke="#1E2430" stroke-width="5" stroke-linejoin="round"><path d="M356 492 L356 476 L396 476 L396 492" fill="none"/><rect x="336" y="492" width="82" height="58" rx="10" fill="#7C4A2D"/><rect x="370" y="514" width="14" height="14" rx="3" fill="#FFD166"/></g>
+</svg>

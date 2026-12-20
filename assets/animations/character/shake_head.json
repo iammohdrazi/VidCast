@@ -1,0 +1,55 @@
+{
+  "id": "shake_head",
+  "name": "Shake Head No",
+  "category": "expression",
+  "duration": 1.0,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "head": {
+          "x": 0,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "time": 0.2,
+      "parts": {
+        "head": {
+          "x": -10,
+          "rotation": -8
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "head": {
+          "x": 10,
+          "rotation": 8
+        }
+      }
+    },
+    {
+      "time": 0.8,
+      "parts": {
+        "head": {
+          "x": -8,
+          "rotation": -6
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "head": {
+          "x": 0,
+          "rotation": 0
+        }
+      }
+    }
+  ]
+}

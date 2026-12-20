@@ -1,0 +1,89 @@
+{
+  "id": "celebrate",
+  "name": "Celebrate",
+  "category": "expression",
+  "duration": 1.2,
+  "loop": true,
+  "easing": "easeInOutSine",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperArmL": {
+          "rotation": 150
+        },
+        "upperArmR": {
+          "rotation": -150
+        },
+        "head": {
+          "y": -4
+        }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "torso": {
+          "y": -28
+        },
+        "head": {
+          "y": -28
+        },
+        "upperArmL": {
+          "rotation": 168
+        },
+        "upperArmR": {
+          "rotation": -168
+        }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperArmL": {
+          "rotation": 140
+        },
+        "upperArmR": {
+          "rotation": -140
+        }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "torso": {
+          "y": -28
+        },
+        "head": {
+          "y": -28
+        },
+        "upperArmL": {
+          "rotation": 168
+        },
+        "upperArmR": {
+          "rotation": -168
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": {
+          "y": 0
+        },
+        "upperArmL": {
+          "rotation": 150
+        },
+        "upperArmR": {
+          "rotation": -150
+        }
+      }
+    }
+  ]
+}

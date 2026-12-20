@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.0.0",
+  "backgrounds": [
+    {
+      "id": "city_street",
+      "name": "City Street",
+      "category": "urban",
+      "type": "static",
+      "tags": [
+        "city street",
+        "urban",
+        "static"
+      ],
+      "file": "backgrounds/static/city_street.svg",
+      "preview": "backgrounds/static/city_street.svg",
+      "layers": []
+    },
+    {
+      "id": "park",
+      "name": "Sunny Park",
+      "category": "nature",
+      "type": "static",
+      "tags": [
+        "park",
+        "nature",
+        "static"
+      ],
+      "file": "backgrounds/static/park.svg",
+      "preview": "backgrounds/static/park.svg",
+      "layers": []
+    },
+    {
+      "id": "office",
+      "name": "Modern Office",
+      "category": "indoor",
+      "type": "static",
+      "tags": [
+        "office",
+        "indoor",
+        "static"
+      ],
+      "file": "backgrounds/static/office.svg",
+      "preview": "backgrounds/static/office.svg",
+      "layers": []
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital Room",
+      "category": "indoor",
+      "type": "static",
+      "tags": [
+        "hospital",
+        "indoor",
+        "static"
+      ],
+      "file": "backgrounds/static/hospital.svg",
+      "preview": "backgrounds/static/hospital.svg",
+      "layers": []
+    },
+    {
+      "id": "classroom",
+      "name": "Classroom",
+      "category": "indoor",
+      "type": "static",
+      "tags": [
+        "classroom",
+        "indoor",
+        "static"
+      ],
+      "file": "backgrounds/static/classroom.svg",
+      "preview": "backgrounds/static/classroom.svg",
+      "layers": []
+    },
+    {
+      "id": "construction_site",
+      "name": "Construction Site",
+      "category": "urban",
+      "type": "static",
+      "tags": [
+        "construction site",
+        "urban",
+        "static"
+      ],
+      "file": "backgrounds/static/construction_site.svg",
+      "preview": "backgrounds/static/construction_site.svg",
+      "layers": []
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "category": "indoor",
+      "type": "static",
+      "tags": [
+        "kitchen",
+        "indoor",
+        "static"
+      ],
+      "file": "backgrounds/static/kitchen.svg",
+      "preview": "backgrounds/static/kitchen.svg",
+      "layers": []
+    },
+    {
+      "id": "living_room",
+      "name": "Living Room",
+      "category": "indoor",
+      "type": "static",
+      "tags": [
+        "living room",
+        "indoor",
+        "static"
+      ],
+      "file": "backgrounds/static/living_room.svg",
+      "preview": "backgrounds/static/living_room.svg",
+      "layers": []
+    },
+    {
+      "id": "beach",
+      "name": "Sunny Beach",
+      "category": "nature",
+      "type": "static",
+      "tags": [
+        "beach",
+        "nature",
+        "static"
+      ],
+      "file": "backgrounds/static/beach.svg",
+      "preview": "backgrounds/static/beach.svg",
+      "layers": []
+    },
+    {
+      "id": "forest",
+      "name": "Forest Clearing",
+      "category": "nature",
+      "type": "static",
+      "tags": [
+        "forest",
+        "nature",
+        "static"
+      ],
+      "file": "backgrounds/static/forest.svg",
+      "preview": "backgrounds/static/forest.svg",
+      "layers": []
+    },
+    {
+      "id": "farm",
+      "name": "Country Farm",
+      "category": "nature",
+      "type": "static",
+      "tags": [
+        "farm",
+        "nature",
+        "static"
+      ],
+      "file": "backgrounds/static/farm.svg",
+      "preview": "backgrounds/static/farm.svg",
+      "layers": []
+    },
+    {
+      "id": "solid_sky",
+      "name": "Solid Sky Blue",
+      "category": "solid",
+      "type": "static",
+      "tags": [
+        "solid sky",
+        "solid",
+        "static"
+      ],
+      "file": "backgrounds/static/solid_sky.svg",
+      "preview": "backgrounds/static/solid_sky.svg",
+      "layers": []
+    },
+    {
+      "id": "soft_gradient",
+      "name": "Warm Pastel Sky",
+      "category": "solid",
+      "type": "static",
+      "tags": [
+        "soft gradient",
+        "solid",
+        "static"
+      ],
+      "file": "backgrounds/static/soft_gradient.svg",
+      "preview": "backgrounds/static/soft_gradient.svg",
+      "layers": []
+    },
+    {
+      "id": "scrolling_city",
+      "name": "Scrolling Cityscape",
+      "category": "urban",
+      "type": "animated",
+      "weather": "none",
+      "tags": [
+        "scrolling city",
+        "urban",
+        "parallax",
+        "animated",
+        "none"
+      ],
+      "file": "backgrounds/animated/scrolling_city/preview.svg",
+      "preview": "backgrounds/animated/scrolling_city/preview.svg",
+      "layers": [
+        {
+          "id": "sky",
+          "file": "backgrounds/animated/scrolling_city/sky.svg",
+          "scrollRatio": 0.08,
+          "tileX": true
+        },
+        {
+          "id": "far",
+          "file": "backgrounds/animated/scrolling_city/far.svg",
+          "scrollRatio": 0.25,
+          "tileX": true
+        },
+        {
+          "id": "mid",
+          "file": "backgrounds/animated/scrolling_city/mid.svg",
+          "scrollRatio": 0.55,
+          "tileX": true
+        },
+        {
+          "id": "near",
+          "file": "backgrounds/animated/scrolling_city/near.svg",
+          "scrollRatio": 0.85,
+          "tileX": true
+        },
+        {
+          "id": "ground",
+          "file": "backgrounds/animated/scrolling_city/ground.svg",
+          "scrollRatio": 1.0,
+          "tileX": true
+        }
+      ]
+    },
+    {
+      "id": "passing_forest",
+      "name": "Passing Forest",
+      "category": "nature",
+      "type": "animated",
+      "weather": "none",
+      "tags": [
+        "passing forest",
+        "nature",
+        "parallax",
+        "animated",
+        "none"
+      ],
+      "file": "backgrounds/animated/passing_forest/preview.svg",
+      "preview": "backgrounds/animated/passing_forest/preview.svg",
+      "layers": [
+        {
+          "id": "sky",
+          "file": "backgrounds/animated/passing_forest/sky.svg",
+          "scrollRatio": 0.08,
+          "tileX": true
+        },
+        {
+          "id": "far",
+          "file": "backgrounds/animated/passing_forest/far.svg",
+          "scrollRatio": 0.22,
+          "tileX": true
+        },
+        {
+          "id": "mid",
+          "file": "backgrounds/animated/passing_forest/mid.svg",
+          "scrollRatio": 0.5,
+          "tileX": true
+        },
+        {
+          "id": "near",
+          "file": "backgrounds/animated/passing_forest/near.svg",
+          "scrollRatio": 0.8,
+          "tileX": true
+        },
+        {
+          "id": "ground",
+          "file": "backgrounds/animated/passing_forest/ground.svg",
+          "scrollRatio": 1.0,
+          "tileX": true
+        }
+      ]
+    },
+    {
+      "id": "rainy_street",
+      "name": "Rainy City Street",
+      "category": "urban",
+      "type": "animated",
+      "weather": "rain",
+      "tags": [
+        "rainy street",
+        "urban",
+        "parallax",
+        "animated",
+        "rain"
+      ],
+      "file": "backgrounds/animated/rainy_street/preview.svg",
+      "preview": "backgrounds/animated/rainy_street/preview.svg",
+      "layers": [
+        {
+          "id": "sky",
+          "file": "backgrounds/animated/rainy_street/sky.svg",
+          "scrollRatio": 0.08,
+          "tileX": true
+        },
+        {
+          "id": "far",
+          "file": "backgrounds/animated/rainy_street/far.svg",
+          "scrollRatio": 0.28,
+          "tileX": true
+        },
+        {
+          "id": "mid",
+          "file": "backgrounds/animated/rainy_street/mid.svg",
+          "scrollRatio": 0.55,
+          "tileX": true
+        },
+        {
+          "id": "near",
+          "file": "backgrounds/animated/rainy_street/near.svg",
+          "scrollRatio": 0.85,
+          "tileX": true
+        },
+        {
+          "id": "ground",
+          "file": "backgrounds/animated/rainy_street/ground.svg",
+          "scrollRatio": 1.0,
+          "tileX": true
+        }
+      ]
+    },
+    {
+      "id": "snowy_park",
+      "name": "Snowy Winter Park",
+      "category": "nature",
+      "type": "animated",
+      "weather": "snow",
+      "tags": [
+        "snowy park",
+        "nature",
+        "parallax",
+        "animated",
+        "snow"
+      ],
+      "file": "backgrounds/animated/snowy_park/preview.svg",
+      "preview": "backgrounds/animated/snowy_park/preview.svg",
+      "layers": [
+        {
+          "id": "sky",
+          "file": "backgrounds/animated/snowy_park/sky.svg",
+          "scrollRatio": 0.08,
+          "tileX": true
+        },
+        {
+          "id": "far",
+          "file": "backgrounds/animated/snowy_park/far.svg",
+          "scrollRatio": 0.22,
+          "tileX": true
+        },
+        {
+          "id": "mid",
+          "file": "backgrounds/animated/snowy_park/mid.svg",
+          "scrollRatio": 0.5,
+          "tileX": true
+        },
+        {
+          "id": "near",
+          "file": "backgrounds/animated/snowy_park/near.svg",
+          "scrollRatio": 0.82,
+          "tileX": true
+        },
+        {
+          "id": "ground",
+          "file": "backgrounds/animated/snowy_park/ground.svg",
+          "scrollRatio": 1.0,
+          "tileX": true
+        }
+      ]
+    },
+    {
+      "id": "day_night_hill",
+      "name": "Day/Night Rolling Hills",
+      "category": "nature",
+      "type": "animated",
+      "weather": "day_night",
+      "tags": [
+        "day night hill",
+        "nature",
+        "parallax",
+        "animated",
+        "day_night"
+      ],
+      "file": "backgrounds/animated/day_night_hill/preview.svg",
+      "preview": "backgrounds/animated/day_night_hill/preview.svg",
+      "layers": [
+        {
+          "id": "sky",
+          "file": "backgrounds/animated/day_night_hill/sky.svg",
+          "scrollRatio": 0.05,
+          "tileX": true
+        },
+        {
+          "id": "far",
+          "file": "backgrounds/animated/day_night_hill/far.svg",
+          "scrollRatio": 0.2,
+          "tileX": true
+        },
+        {
+          "id": "mid",
+          "file": "backgrounds/animated/day_night_hill/mid.svg",
+          "scrollRatio": 0.5,
+          "tileX": true
+        },
+        {
+          "id": "near",
+          "file": "backgrounds/animated/day_night_hill/near.svg",
+          "scrollRatio": 0.8,
+          "tileX": true
+        },
+        {
+          "id": "ground",
+          "file": "backgrounds/animated/day_night_hill/ground.svg",
+          "scrollRatio": 1.0,
+          "tileX": true
+        }
+      ]
+    }
+  ]
+}
