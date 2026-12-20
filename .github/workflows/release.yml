@@ -92,7 +92,17 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ steps.version.outputs.tag }}"
-          $pre = if ("${{ inputs.prerelease }}" -eq "true") { "--prerelease" } else { "" }
-          $notes = "${{ inputs.release_notes }}"
-          $files = Get-ChildItem release -Include "*.exe","*.blockmap","latest.yml" -File | ForEach-Object { $_.FullName }
-          gh release create $tag $files --generate-notes --notes "$notes" $pre
+          $files = Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" -or $_.Name -eq "latest.yml" } | ForEach-Object { $_.FullName }
+          Write-Host "Uploading files:"
+          $files | ForEach-Object { Write-Host "  - $_" }
+          if (-not $files -or $files.Count -eq 0) {
+            throw "No release artifacts (.exe, .blockmap, latest.yml) found in release/"
+          }
+          $ghArgs = @("release", "create", $tag) + $files + @("--generate-notes")
+          if ("${{ inputs.release_notes }}".Trim().Length -gt 0) {
+            $ghArgs += @("--notes", "${{ inputs.release_notes }}")
+          }
+          if ("${{ inputs.prerelease }}" -eq "true") {
+            $ghArgs += "--prerelease"
+          }
+          gh @ghArgs
