@@ -117,10 +117,12 @@ export class AiOrchestrator {
           } catch (err) {
             lastErr = err;
             const status = (err as { status?: number })?.status;
-            const is429 = status === 429 || String(err).includes('429');
+            const msg = err instanceof Error ? err.message : String(err);
+            const is429 = status === 429 || msg.includes('429');
+            const isTimeout = /timed out|timeout|abort/i.test(msg);
             this.recordFailure(provider.id, is429);
-            if (is429) {
-              // Immediately rotate to next API key
+            if (is429 || isTimeout) {
+              // Immediately rotate key or move to next provider
               break;
             }
           }

@@ -148,6 +148,18 @@ export interface AnimationAssignment {
   crossfadeDuration: number;
 }
 
+export interface ItemMotionPath {
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+  arcHeight?: number; // positive = jumps upward in Y
+  jumpStartT?: number; // normalized [0..1] start of parabolic jump
+  jumpEndT?: number;   // normalized [0..1] end of parabolic jump
+  startSec?: number;
+  durationSec?: number;
+}
+
 export interface BaseStageItem {
   id: string;
   name: string;
@@ -161,6 +173,8 @@ export interface BaseStageItem {
   zIndex: number;
   startTime: number;
   duration: number;
+  inlineSvg?: string; // Optional data:image/svg+xml URL for locally synthesized assets
+  motion?: ItemMotionPath;
 }
 
 export interface CharacterStageItem extends BaseStageItem {
@@ -210,6 +224,7 @@ export interface Segment {
   name: string;
   duration: number;
   backgroundId: string;
+  nightTint?: boolean;
   syncWalkToBackground: boolean;
   manualScrollSpeed: number | null; // null = auto-derive from walking character
   transitionOut: {

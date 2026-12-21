@@ -253,3 +253,42 @@ export function sampleElementAnimation(
     wheelRotation: lerp(prev.wheelRotation ?? 0, next.wheelRotation ?? 0, alpha)
   };
 }
+
+/**
+ * Evaluate a linear + parabolic jump motion path at `localTime`.
+ */
+export function evaluateMotionPath(
+  motion: {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    arcHeight?: number;
+    jumpStartT?: number;
+    jumpEndT?: number;
+    startSec?: number;
+    durationSec?: number;
+  },
+  localTime: number
+): { x: number; y: number; tiltDeg: number } {
+  const start = motion.startSec ?? 0;
+  const dur = Math.max(0.1, motion.durationSec ?? 4);
+  const t = Math.max(0, Math.min(1, (localTime - start) / dur));
+  const arc = motion.arcHeight ?? 0;
+  const x = lerp(motion.fromX, motion.toX, t);
+
+  let y = lerp(motion.fromY, motion.toY, t);
+  let tiltDeg = 0;
+
+  if (arc > 0) {
+    const jStart = Math.max(0, Math.min(0.9, motion.jumpStartT ?? 0));
+    const jEnd = Math.max(jStart + 0.05, Math.min(1, motion.jumpEndT ?? 1));
+    if (t >= jStart && t <= jEnd) {
+      const jt = (t - jStart) / (jEnd - jStart);
+      y -= 4 * arc * jt * (1 - jt);
+      const slope = -4 * arc * (1 - 2 * jt);
+      tiltDeg = Math.max(-28, Math.min(28, slope * 0.045));
+    }
+  }
+  return { x, y, tiltDeg };
+}

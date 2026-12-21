@@ -173,11 +173,24 @@ export class CatalogSearchIndex {
     const mapSimple = (list: SearchableItem[]) =>
       list.map((it) => ({ id: it.id, name: it.name, tags: it.tags.slice(0, 8) }));
 
+    const coreAnimIds = ['panic', 'run', 'walk', 'jump', 'talk', 'wave', 'surprised', 'celebrate', 'sad', 'laugh'];
+    const queriedAnims = this.query('animation', sceneText, perCategory);
+    const seenAnims = new Set(queriedAnims.map((a) => a.id));
+    for (const cid of coreAnimIds) {
+      if (!seenAnims.has(cid)) {
+        const found = this.items.find((it) => it.kind === 'animation' && it.id === cid);
+        if (found) {
+          queriedAnims.push(found);
+          seenAnims.add(cid);
+        }
+      }
+    }
+
     return {
       characters: mapSimple(this.query('character', sceneText, perCategory)),
       elements: mapSimple(this.query('element', sceneText, perCategory)),
       backgrounds: mapSimple(this.query('background', sceneText, perCategory)),
-      animations: mapSimple(this.query('animation', sceneText, perCategory)),
+      animations: mapSimple(queriedAnims),
       elementAnimations: mapSimple(this.query('elementAnimation', sceneText, Math.min(10, perCategory))),
       sfx: mapSimple(this.query('sfx', sceneText, perCategory)),
       music: mapSimple(this.query('music', sceneText, 6)),

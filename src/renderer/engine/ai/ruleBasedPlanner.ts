@@ -1,5 +1,6 @@
 import type {
   CatalogShortlist,
+  CustomAssetSpec,
   ScenePlan,
   ScenePlanScene,
   ScenePlanSubstitution,
@@ -34,7 +35,7 @@ export function splitIntoBeats(script: string, options: ScriptToVideoOptions): s
     // Split dramatic causal clauses so short 1-sentence prompts still yield 3 vivid scenes
     if (rawSentences.length === 1) {
       const clauses = s
-        .split(/\b(?:because|while|then|suddenly|after that|meanwhile|lekin|phir|kyunki)\b/i)
+        .split(/\b(?:because|while|and then|then|suddenly|after that|meanwhile|and\s+(?=jumps?|lands?|falls?|runs?)|lekin|phir|kyunki)\b/i)
         .map((c) => c.trim())
         .filter((c) => c.length > 3);
       if (clauses.length >= 2) {
@@ -122,11 +123,14 @@ function inferAnimationId(text: string, shortlist: CatalogShortlist): string {
   const find = (keywords: string[]) =>
     shortlist.animations.find((a) => keywords.some((k) => a.id.includes(k)))?.id;
 
+  if (/\b(panic|scared|afraid|alarm|emergency|scream|terrified|dar|ghabra)\b/.test(lower)) {
+    return find(['panic', 'surprised', 'run']) ?? 'panic';
+  }
   if (/\b(jump|jumped|leap|kood|koode|hop)\b/.test(lower)) {
     return find(['jump', 'hop']) ?? 'jump';
   }
-  if (/\b(run|running|panic|flee|escape|bhaag|bhage|sprint)\b/.test(lower)) {
-    return find(['run', 'sprint', 'jog']) ?? 'run';
+  if (/\b(run|running|flee|escape|bhaag|bhage|sprint)\b/.test(lower)) {
+    return find(['run', 'panic', 'sprint', 'jog']) ?? 'run';
   }
   if (/\b(walk|walking|stroll|chal|chale)\b/.test(lower)) {
     return find(['walk']) ?? 'walk';
@@ -219,6 +223,7 @@ export function runRuleBasedPlanner(
   );
 
   const allSubs: ScenePlanSubstitution[] = [];
+  const customAssetsMap = new Map<string, CustomAssetSpec>();
   const scenes: ScenePlanScene[] = beats.map((beat, idx) => {
     const sceneId = `scene_${idx + 1}`;
     const sceneSubs: ScenePlanSubstitution[] = [];
@@ -228,12 +233,95 @@ export function runRuleBasedPlanner(
     const weather = inferWeather(beat) !== 'none' ? inferWeather(beat) : globalWeather;
     const bg = pickBackground(beat, timeOfDay, weather, shortlist);
 
+    const lowerBeat = beat.toLowerCase();
+    const lowerAll = `${beat} ${fullText}`.toLowerCase();
+    const mentionsVehiclesOnly =
+      /\b(car|cars|truck|bus|helicopter|plane)\b/.test(lowerAll) &&
+      !/\b(worker|doctor|teacher|lawyer|engineer|man|woman|guy|person|people|boy|girl|driver)\b/.test(
+        lowerAll
+      );
+
     const charId = inferCharacterId(beat, shortlist) || globalCharId;
     const charCount = Math.max(inferCount(beat), idx === 0 || beats.length > 1 ? globalCount : 1);
     const animId = inferAnimationId(beat, shortlist);
 
     const elements: ScenePlanScene['elements'] = [];
-    const lowerAll = `${beat} ${fullText}`.toLowerCase();
+
+    // Handle cars / stunts / jumps / ramps / helicopters cleanly
+    if (/\b(car|cars|vehicle|race|speeding)\b/.test(lowerAll)) {
+      const carCount = /\b(two|2|both|couple)\b/.test(lowerAll) ? 2 : 1;
+      const carEl = shortlist.elements.find((e) => e.id === 'car');
+      const isJumpBeat = /\b(jump|jumps|fly|above|ramp|air|lands)\b/.test(lowerBeat);
+      const isLandingBeat = /\b(lands|land|landed)\b/.test(lowerBeat) && !/\b(jump|jumps|ramp)\b/.test(lowerBeat);
+      const carId = carEl?.id ?? 'custom_car';
+      if (!carEl && !customAssetsMap.has(carId)) {
+        customAssetsMap.set(carId, {
+          id: carId,
+          kind: 'element',
+          name: 'Race Car',
+          shape: 'car',
+          primaryColor: '#EF4444'
+        });
+      }
+      elements.push({
+        id: carId,
+        count: carCount,
+        layer: 'ground',
+        position: 'left',
+        animation: null,
+        motion: isJumpBeat
+          ? {
+              fromX: 140,
+              fromY: 545,
+              toX: 1120,
+              toY: 545,
+              arcHeight: 350,
+              jumpStartT: 0.22,
+              jumpEndT: 0.80,
+              startSec: 0,
+              durationSec
+            }
+          : isLandingBeat
+          ? { fromX: 380, fromY: 545, toX: 1180, toY: 545, arcHeight: 0, startSec: 0, durationSec }
+          : { fromX: 80, fromY: 545, toX: 720, toY: 545, arcHeight: 0, startSec: 0, durationSec }
+      });
+    }
+
+    if (/\b(ramp|bridge|slope)\b/.test(lowerAll)) {
+      const rampId = 'custom_ramp';
+      if (!customAssetsMap.has(rampId)) {
+        customAssetsMap.set(rampId, {
+          id: rampId,
+          kind: 'element',
+          name: 'Stunt Ramp',
+          shape: 'ramp',
+          primaryColor: '#F97316',
+          secondaryColor: '#FACC15'
+        });
+      }
+      elements.push({ id: rampId, count: 1, layer: 'ground', position: 'left', animation: null });
+    }
+
+    if (/\b(helicopter|chopper)\b/.test(lowerAll)) {
+      const heliId = 'custom_helicopter';
+      if (!customAssetsMap.has(heliId)) {
+        customAssetsMap.set(heliId, {
+          id: heliId,
+          kind: 'element',
+          name: 'Helicopter',
+          shape: 'helicopter',
+          primaryColor: '#EF4444',
+          secondaryColor: '#BAE6FD'
+        });
+      }
+      elements.push({
+        id: heliId,
+        count: 1,
+        layer: 'midground',
+        position: 'center',
+        animation: 'float'
+      });
+    }
 
     if (/\b(fire|aag|burning|smoke|flame)\b/.test(lowerAll)) {
       const fireEl = shortlist.elements.find((e) =>
@@ -241,15 +329,19 @@ export function runRuleBasedPlanner(
       );
       if (fireEl) {
         elements.push({ id: fireEl.id, count: 1, layer: 'foreground', position: 'right', animation: 'shake' });
-      } else if (shortlist.elements[0]) {
-        sceneSubs.push({
-          kind: 'element',
-          requestedId: 'fire',
-          usedId: shortlist.elements[0].id,
-          reason: 'No dedicated fire element in current catalog; substituted closest alert/prop.',
-          sceneId
-        });
-        elements.push({ id: shortlist.elements[0].id, count: 1, layer: 'foreground', position: 'right', animation: 'shake' });
+      } else {
+        const fireId = 'custom_fire';
+        if (!customAssetsMap.has(fireId)) {
+          customAssetsMap.set(fireId, {
+            id: fireId,
+            kind: 'element',
+            name: 'Fire Flames',
+            shape: 'fire',
+            primaryColor: '#F97316',
+            secondaryColor: '#FACC15'
+          });
+        }
+        elements.push({ id: fireId, count: 1, layer: 'foreground', position: 'right', animation: 'shake' });
       }
     }
 
@@ -276,19 +368,21 @@ export function runRuleBasedPlanner(
       }
     }
 
-    const characters: ScenePlanScene['characters'] = [
-      {
-        id: charId,
-        count: charCount,
-        role: charId.replace(/_/g, ' '),
-        position: charCount > 1 ? 'left' : 'center',
-        facing: 'right',
-        outfitVariant: 'classic'
-      }
-    ];
+    const characters: ScenePlanScene['characters'] = mentionsVehiclesOnly
+      ? []
+      : [
+          {
+            id: charId,
+            count: charCount,
+            role: charId.replace(/_/g, ' '),
+            position: charCount > 1 ? 'left' : 'center',
+            facing: 'right',
+            outfitVariant: 'classic'
+          }
+        ];
 
     const actions: ScenePlanScene['actions'] = [];
-    for (let c = 0; c < charCount; c++) {
+    for (let c = 0; c < characters.reduce((s, ch) => s + ch.count, 0); c++) {
       actions.push({
         actorRef: `actor_${c}`,
         animationId: animId,
@@ -360,6 +454,7 @@ export function runRuleBasedPlanner(
     totalDurationSec,
     providerUsed: 'offline-rule-based',
     substitutions: allSubs,
+    customAssets: Array.from(customAssetsMap.values()),
     scenes
   };
 }

@@ -90,8 +90,8 @@ export class OpenAiCompatProvider implements AiProvider {
       },
       body: JSON.stringify({
         model: chosenModel,
-        temperature: 0.2,
-        max_tokens: 2048,
+        temperature: 0.3,
+        max_tokens: 4096,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: buildPlannerSystemPrompt() },

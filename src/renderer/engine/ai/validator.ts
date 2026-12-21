@@ -1,5 +1,6 @@
 import type {
   CatalogShortlist,
+  CustomAssetSpec,
   ScenePlan,
   ScenePlanScene,
   ScenePlanSubstitution
@@ -141,6 +142,25 @@ export function validateAndRepairScenePlan(
     return { valid: false, errors, plan: null, substitutions: [] };
   }
 
+  const rawCustom = Array.isArray(obj['customAssets']) ? (obj['customAssets'] as CustomAssetSpec[]) : [];
+  const customAssets: CustomAssetSpec[] = rawCustom
+    .filter((ca) => ca && typeof ca === 'object' && typeof ca.id === 'string' && ca.id.trim().length > 0)
+    .map((ca) => ({
+      id: ca.id,
+      kind: ca.kind === 'character' ? 'character' : 'element',
+      name: String(ca.name || ca.id),
+      shape: typeof ca.shape === 'string' ? ca.shape : ca.id,
+      primaryColor: typeof ca.primaryColor === 'string' ? ca.primaryColor : '#3B82F6',
+      secondaryColor: typeof ca.secondaryColor === 'string' ? ca.secondaryColor : '#FACC15',
+      skinColor: typeof ca.skinColor === 'string' ? ca.skinColor : undefined,
+      hairColor: typeof ca.hairColor === 'string' ? ca.hairColor : undefined,
+      outfitColor: typeof ca.outfitColor === 'string' ? ca.outfitColor : undefined,
+      hatStyle: ca.hatStyle,
+      width: typeof ca.width === 'number' ? ca.width : undefined,
+      height: typeof ca.height === 'number' ? ca.height : undefined
+    }));
+  const customIds = new Set(customAssets.map((c) => c.id));
+
   const substitutions: ScenePlanSubstitution[] = [];
   const repairedScenes: ScenePlanScene[] = [];
 
@@ -174,7 +194,8 @@ export function validateAndRepairScenePlan(
     const characters = charsRaw.map((cRaw) => {
       const c = (cRaw ?? {}) as Record<string, unknown>;
       const reqId = String(c['id'] ?? 'doctor');
-      const m = nearestMatch(reqId, shortlist.characters);
+      const isCustom = customIds.has(reqId);
+      const m = isCustom ? { id: reqId, matchedExact: true } : nearestMatch(reqId, shortlist.characters);
       if (!m.matchedExact) {
         sceneSubs.push({
           kind: 'character',
@@ -203,7 +224,8 @@ export function validateAndRepairScenePlan(
     const elements = elsRaw.map((eRaw) => {
       const e = (eRaw ?? {}) as Record<string, unknown>;
       const reqId = String(e['id'] ?? 'building');
-      const m = nearestMatch(reqId, shortlist.elements);
+      const isCustom = customIds.has(reqId);
+      const m = isCustom ? { id: reqId, matchedExact: true } : nearestMatch(reqId, shortlist.elements);
       if (!m.matchedExact) {
         sceneSubs.push({
           kind: 'element',
@@ -213,6 +235,23 @@ export function validateAndRepairScenePlan(
           sceneId
         });
       }
+      const motionRaw = e['motion'] as Record<string, unknown> | undefined;
+      const motion =
+        motionRaw && typeof motionRaw === 'object'
+          ? {
+              fromX: Number(motionRaw['fromX']) || 120,
+              fromY: Number(motionRaw['fromY']) || 545,
+              toX: Number(motionRaw['toX']) || 1120,
+              toY: Number(motionRaw['toY']) || 545,
+              arcHeight: Number(motionRaw['arcHeight']) || 0,
+              jumpStartT:
+                motionRaw['jumpStartT'] !== undefined ? Number(motionRaw['jumpStartT']) : undefined,
+              jumpEndT:
+                motionRaw['jumpEndT'] !== undefined ? Number(motionRaw['jumpEndT']) : undefined,
+              startSec: Number(motionRaw['startSec']) || 0,
+              durationSec: Number(motionRaw['durationSec']) || durationSec
+            }
+          : undefined;
       return {
         id: m.id,
         count: Math.max(1, Math.min(8, Math.round(Number(e['count']) || 1))),
@@ -222,7 +261,8 @@ export function validateAndRepairScenePlan(
         position: (['left', 'center', 'right', 'background', 'top'].includes(String(e['position']))
           ? String(e['position'])
           : 'right') as ScenePlanScene['elements'][number]['position'],
-        animation: typeof e['animation'] === 'string' && e['animation'] ? e['animation'] : null
+        animation: typeof e['animation'] === 'string' && e['animation'] ? e['animation'] : null,
+        motion
       };
     });
 
@@ -288,7 +328,7 @@ export function validateAndRepairScenePlan(
 
     repairedScenes.push({
       id: sceneId,
-      summary: String(sRaw['summary'] ?? ''),
+      summary: String(sRaw['summary'] || capRaw['text'] || `Scene ${i + 1}`),
       durationSec,
       background: {
         id: bgMatch.id,
@@ -358,6 +398,7 @@ export function validateAndRepairScenePlan(
       totalDurationSec: Number(totalDurationSec.toFixed(2)),
       providerUsed: typeof obj['providerUsed'] === 'string' ? obj['providerUsed'] : undefined,
       substitutions,
+      customAssets,
       scenes: repairedScenes
     }
   };

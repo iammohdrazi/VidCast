@@ -9,7 +9,13 @@ import {
   resolveTimelineAtTime
 } from '../../engine/timeline/sequencer';
 import { computeSegmentParallaxOffset, wrapTileOffset } from '../../engine/parallax/syncMath';
-import { evaluateCharacterPose, sampleElementAnimation } from '../../engine/animation/sampler';
+import {
+  evaluateCharacterPose,
+  evaluateMotionPath,
+  sampleElementAnimation,
+  type ResolvedPartTransform
+} from '../../engine/animation/sampler';
+import { ArticulatedCharacter } from './ArticulatedCharacter';
 import { computeRenderOrder, computeTransitionStyle } from '../../engine/renderer/stageRenderer';
 import { getAssetUrl } from '../../services/assetLoader';
 import { createId } from '../../utils/id';
@@ -222,6 +228,19 @@ export function StageCanvas() {
               />
             ) : null}
 
+            {/* Night Time-of-Day Overlay */}
+            {activeSegment.nightTint && (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'rgba(10, 18, 45, 0.45)',
+                  pointerEvents: 'none',
+                  zIndex: 1
+                }}
+              />
+            )}
+
             {/* Animated Weather Overlays */}
             {bgEntry?.weather === 'rain' && <div className="weather-rain" />}
             {bgEntry?.weather === 'snow' && <div className="weather-snow" />}
@@ -238,6 +257,9 @@ export function StageCanvas() {
               let extraOpacity = 1;
               let charPoseRot = 0;
               let charBobY = 0;
+
+              let charPose: Record<string, ResolvedPartTransform> = {};
+              let charAnimId: string | undefined;
 
               if (item.kind === 'element') {
                 const elItem = item as ElementStageItem;
@@ -259,23 +281,43 @@ export function StageCanvas() {
                 }
               } else if (item.kind === 'character' && library) {
                 const chItem = item as CharacterStageItem;
-                const { pose } = evaluateCharacterPose(
+                const evaluated = evaluateCharacterPose(
                   chItem.animations,
                   library.characterAnimations,
                   localTime
                 );
-                charBobY = pose['torso']?.y ?? 0;
-                charPoseRot = pose['torso']?.rotation ?? 0;
+                charPose = evaluated.pose;
+                charAnimId = evaluated.activeAssignment?.animationId;
+                const chDef = library.characters.find((c) => c.id === chItem.characterId);
+                const useStaticFallback =
+                  Boolean(chItem.inlineSvg) ||
+                  !chDef ||
+                  Object.keys(chDef.parts).length === 0 ||
+                  chItem.variantId !== 'classic';
+                if (useStaticFallback) {
+                  charBobY = charPose['torso']?.y ?? 0;
+                  charPoseRot = charPose['torso']?.rotation ?? 0;
+                }
+              }
+
+              // Apply custom motion path (e.g. ramp jump arc over helicopter)
+              let baseItemX = item.x;
+              let baseItemY = item.y;
+              if (item.motion) {
+                const mp = evaluateMotionPath(item.motion, localTime - item.startTime);
+                baseItemX = mp.x;
+                baseItemY = mp.y;
+                extraRot += mp.tiltDeg;
               }
 
               // Wrap ground-synced elements so they continuously scroll back into view
               const displayX =
-                item.kind === 'element' && (item as ElementStageItem).movesWithGround
-                  ? ((((item.x + extraX) % 1480) + 1480) % 1480) - 100
-                  : item.x + extraX;
+                item.kind === 'element' && (item as ElementStageItem).movesWithGround && !item.motion
+                  ? ((((baseItemX + extraX) % 1480) + 1480) % 1480) - 100
+                  : baseItemX + extraX;
 
               const leftPct = (displayX / 1280) * 100;
-              const topPct = ((item.y + extraY + charBobY) / 720) * 100;
+              const topPct = ((baseItemY + extraY + charBobY) / 720) * 100;
               const transform = `translate(-50%, -50%) scale(${(item.flipX ? -1 : 1) * item.scale * extraScale}, ${item.scale * extraScale}) rotate(${item.rotation + extraRot + charPoseRot}deg)`;
 
               return (
@@ -304,7 +346,28 @@ export function StageCanvas() {
                   }}
                 >
                   {item.kind === 'character' && library && (() => {
+                    if (item.inlineSvg) {
+                      return (
+                        <img
+                          src={item.inlineSvg}
+                          alt={item.name}
+                          draggable={false}
+                          style={{ width: 220, height: 330, display: 'block', pointerEvents: 'none' }}
+                        />
+                      );
+                    }
                     const ch = library.characters.find((c) => c.id === item.characterId);
+                    if (ch && Object.keys(ch.parts).length > 0 && item.variantId === 'classic') {
+                      return (
+                        <ArticulatedCharacter
+                          character={ch}
+                          pose={charPose}
+                          activeAnimationId={charAnimId}
+                          width={220}
+                          height={330}
+                        />
+                      );
+                    }
                     const variant = ch?.variants.find((v) => v.id === item.variantId);
                     const src = variant?.preview ?? ch?.fullSvg ?? '';
                     return (
@@ -318,6 +381,16 @@ export function StageCanvas() {
                   })()}
 
                   {item.kind === 'element' && library && (() => {
+                    if (item.inlineSvg) {
+                      return (
+                        <img
+                          src={item.inlineSvg}
+                          alt={item.name}
+                          draggable={false}
+                          style={{ width: 200, height: 'auto', display: 'block', pointerEvents: 'none' }}
+                        />
+                      );
+                    }
                     const el = library.elements.find((x) => x.id === item.elementId);
                     if (!el) return null;
                     return (

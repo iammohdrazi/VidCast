@@ -29,6 +29,32 @@ export interface ScenePlanElement {
   layer: StageLayer;
   position: ElementPosition;
   animation: string | null;
+  motion?: {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    arcHeight?: number;
+    jumpStartT?: number;
+    jumpEndT?: number;
+    startSec?: number;
+    durationSec?: number;
+  };
+}
+
+export interface CustomAssetSpec {
+  id: string;
+  kind: 'element' | 'character';
+  name: string;
+  shape?: string; // helicopter | ramp | car | fire | smoke | ditch | box | circle | wedge
+  primaryColor?: string;
+  secondaryColor?: string;
+  skinColor?: string;
+  hairColor?: string;
+  outfitColor?: string;
+  hatStyle?: 'none' | 'helmet' | 'cap' | 'hardhat';
+  width?: number;
+  height?: number;
 }
 
 export interface ScenePlanAction {
@@ -111,6 +137,7 @@ export interface ScenePlan {
   providerUsed?: string;
   warnings?: string[];
   substitutions?: ScenePlanSubstitution[];
+  customAssets?: CustomAssetSpec[];
   scenes: ScenePlanScene[];
 }
 

@@ -1,0 +1,94 @@
+{
+  "id": "panic",
+  "name": "Panic",
+  "category": "expression",
+  "duration": 0.5,
+  "loop": true,
+  "easing": "linear",
+  "locomotion": {
+    "strideLength": 200,
+    "cyclesPerSecond": 1.8
+  },
+  "keyframes": [
+    {
+      "time": 0.0,
+      "parts": {
+        "torso": { "y": -4, "rotation": -6 },
+        "head": { "rotation": -10, "y": -6 },
+        "mouth": { "scaleY": 1.8, "scaleX": 0.9 },
+        "upperArmL": { "rotation": 135 },
+        "lowerArmL": { "rotation": 25 },
+        "upperArmR": { "rotation": -135 },
+        "lowerArmR": { "rotation": -25 },
+        "upperLegL": { "rotation": 42 },
+        "lowerLegL": { "rotation": -25 },
+        "upperLegR": { "rotation": -42 },
+        "lowerLegR": { "rotation": -20 }
+      }
+    },
+    {
+      "time": 0.25,
+      "parts": {
+        "torso": { "y": -18, "rotation": 6 },
+        "head": { "rotation": 10, "y": -18 },
+        "mouth": { "scaleY": 2.0, "scaleX": 0.85 },
+        "upperArmL": { "rotation": 158 },
+        "lowerArmL": { "rotation": -20 },
+        "upperArmR": { "rotation": -158 },
+        "lowerArmR": { "rotation": 20 },
+        "upperLegL": { "rotation": 0 },
+        "lowerLegL": { "rotation": -12 },
+        "upperLegR": { "rotation": 0 },
+        "lowerLegR": { "rotation": -32 }
+      }
+    },
+    {
+      "time": 0.5,
+      "parts": {
+        "torso": { "y": -4, "rotation": -6 },
+        "head": { "rotation": -10, "y": -6 },
+        "mouth": { "scaleY": 1.7, "scaleX": 0.95 },
+        "upperArmL": { "rotation": 135 },
+        "lowerArmL": { "rotation": 25 },
+        "upperArmR": { "rotation": -135 },
+        "lowerArmR": { "rotation": -25 },
+        "upperLegL": { "rotation": -42 },
+        "lowerLegL": { "rotation": -20 },
+        "upperLegR": { "rotation": 42 },
+        "lowerLegR": { "rotation": -25 }
+      }
+    },
+    {
+      "time": 0.75,
+      "parts": {
+        "torso": { "y": -18, "rotation": 6 },
+        "head": { "rotation": 10, "y": -18 },
+        "mouth": { "scaleY": 2.0, "scaleX": 0.85 },
+        "upperArmL": { "rotation": 158 },
+        "lowerArmL": { "rotation": -20 },
+        "upperArmR": { "rotation": -158 },
+        "lowerArmR": { "rotation": 20 },
+        "upperLegL": { "rotation": 0 },
+        "lowerLegL": { "rotation": -32 },
+        "upperLegR": { "rotation": 0 },
+        "lowerLegR": { "rotation": -12 }
+      }
+    },
+    {
+      "time": 1.0,
+      "parts": {
+        "torso": { "y": -4, "rotation": -6 },
+        "head": { "rotation": -10, "y": -6 },
+        "mouth": { "scaleY": 1.8, "scaleX": 0.9 },
+        "upperArmL": { "rotation": 135 },
+        "lowerArmL": { "rotation": 25 },
+        "upperArmR": { "rotation": -135 },
+        "lowerArmR": { "rotation": -25 },
+        "upperLegL": { "rotation": 42 },
+        "lowerLegL": { "rotation": -25 },
+        "upperLegR": { "rotation": -42 },
+        "lowerLegR": { "rotation": -20 }
+      }
+    }
+  ]
+}

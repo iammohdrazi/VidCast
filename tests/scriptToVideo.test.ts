@@ -13,6 +13,8 @@ import {
 import { GapsLog } from '../src/renderer/engine/ai/gapsLog';
 import { AiOrchestrator } from '../src/renderer/engine/ai/orchestrator';
 import { OfflineRuleBasedProvider } from '../src/renderer/engine/ai/providers/offline';
+import { generateProceduralAssetDataUrl } from '../src/renderer/engine/ai/proceduralAssets';
+import { evaluateMotionPath } from '../src/renderer/engine/animation/sampler';
 import type { AiProvider } from '../src/renderer/engine/ai/providers/base';
 import type { AssetLibrary, CharacterStageItem } from '../src/renderer/types';
 import type { ScriptToVideoOptions } from '../src/renderer/engine/ai/types';
@@ -223,5 +225,36 @@ describe('Script to Video pipeline & acceptance test', () => {
     );
     expect(cloudCalls).toBeGreaterThanOrEqual(1);
     expect(fallbackPlan.providerUsed).toBe('offline-rule-based');
+  });
+
+  it('synthesizes missing ramp/helicopter locally and compiles parabolic jump motion', () => {
+    const heli = generateProceduralAssetDataUrl({
+      id: 'custom_helicopter',
+      kind: 'element',
+      name: 'Helicopter',
+      shape: 'helicopter',
+      primaryColor: '#EF4444'
+    });
+    expect(heli.dataUrl.startsWith('data:image/svg+xml')).toBe(true);
+
+    const mid = evaluateMotionPath(
+      { fromX: 160, fromY: 540, toX: 1120, toY: 540, arcHeight: 280, startSec: 0, durationSec: 4 },
+      2
+    );
+    expect(mid.x).toBeCloseTo(640, 2);
+    expect(mid.y).toBeCloseTo(260, 2);
+
+    const stuntScript = 'Two cars speeding and jumps through a ramp above a helicopter and then lands.';
+    const index = new CatalogSearchIndex(mockLibrary);
+    const shortlist = index.buildShortlist(stuntScript, 15);
+    const plan = runRuleBasedPlanner(stuntScript, defaultOpts, shortlist);
+    expect(plan.customAssets?.some((a) => a.shape === 'helicopter')).toBe(true);
+    expect(plan.customAssets?.some((a) => a.shape === 'ramp')).toBe(true);
+
+    const compiled = compileScenePlanToProject(plan, mockLibrary, defaultOpts);
+    const allItems = compiled.segments.flatMap((s) => s.items);
+    // Should NOT invent unrelated doctor characters for a vehicle stunt script
+    expect(allItems.some((i) => i.kind === 'character')).toBe(false);
+    expect(allItems.some((i) => i.kind === 'element' && Boolean(i.motion?.arcHeight))).toBe(true);
   });
 });

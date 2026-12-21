@@ -15,16 +15,16 @@ const SAMPLE_SCRIPTS = [
     text: 'In the middle of the night, two workers jumped into a ditch because a fire broke out in the building.'
   },
   {
+    label: 'Car Ramp Jump (EN)',
+    text: 'Two cars speeding and jumps through a ramp above a helicopter and then lands.'
+  },
+  {
     label: 'Raat ki Aag (Hinglish)',
     text: 'Raat ke samay imarat mein aag lag gayi. Do majdoor bhaag kar gaddhe mein kood gaye.'
   },
   {
     label: 'Doctor Morning (EN)',
     text: 'A friendly doctor walked into the hospital in the morning. She waved to the nurse and talked to the patient.'
-  },
-  {
-    label: 'Classroom Lesson (EN)',
-    text: 'The teacher explained math at the whiteboard. Students raised their hands and celebrated when they solved it.'
   }
 ];
 
@@ -357,6 +357,15 @@ export function ScriptToVideoModal({ onClose, onOpenAiSettings }: ScriptToVideoM
                 </div>
               ))}
             </div>
+
+            {plan.customAssets && plan.customAssets.length > 0 && (
+              <div className="prop-section" style={{ borderColor: 'rgba(34,197,94,0.4)' }}>
+                <span style={{ fontSize: 11, color: '#86efac' }}>
+                  <strong>Locally synthesized missing assets:</strong>{' '}
+                  {plan.customAssets.map((c) => c.name).join(', ')}
+                </span>
+              </div>
+            )}
 
             {gapsMarkdown && (
               <div className="prop-section">

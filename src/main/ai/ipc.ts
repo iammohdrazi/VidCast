@@ -220,8 +220,8 @@ export function registerAiIpcHandlers(getMainWindow: () => BrowserWindow | null)
           providers,
           configs,
           privateMode,
-          raceTimeoutMs: snap.speedPreset === 'fast' ? 6000 : snap.speedPreset === 'balanced' ? 9000 : 14000,
-          maxJsonRetries: 2
+          raceTimeoutMs: snap.speedPreset === 'fast' ? 20000 : snap.speedPreset === 'balanced' ? 28000 : 38000,
+          maxJsonRetries: 1
         }
       );
 

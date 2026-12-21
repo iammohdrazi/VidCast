@@ -52,8 +52,11 @@ export class FfmpegExporter {
       '-'
     ];
 
-    if (options.audioPath && fs.existsSync(options.audioPath)) {
-      args.push('-i', options.audioPath, '-shortest');
+    const hasAudio = Boolean(options.audioPath && fs.existsSync(options.audioPath));
+    const durationSec = (this.totalFrames / Math.max(1, options.fps)).toFixed(3);
+
+    if (hasAudio && options.audioPath) {
+      args.push('-i', options.audioPath);
     }
 
     args.push(
@@ -71,8 +74,9 @@ export class FfmpegExporter {
       '+faststart'
     );
 
-    if (options.audioPath && fs.existsSync(options.audioPath)) {
-      args.push('-c:a', 'aac', '-b:a', '192k');
+    if (hasAudio) {
+      // Pad short SFX/audio with silence so FFmpeg never stops before all video frames arrive
+      args.push('-map', '0:v:0', '-map', '1:a:0', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t', durationSec);
     }
 
     args.push(options.outputPath);
@@ -81,6 +85,10 @@ export class FfmpegExporter {
       const child = spawn(ffmpegPath, args, { stdio: ['pipe', 'pipe', 'pipe'] });
       this.proc = child;
       let stderrBuf = '';
+
+      child.stdin.on('error', (err) => {
+        this.lastError = stderrBuf.slice(-400) || err.message;
+      });
 
       child.stderr.on('data', (chunk: Buffer) => {
         stderrBuf += chunk.toString();

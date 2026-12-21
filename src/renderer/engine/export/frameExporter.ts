@@ -13,7 +13,13 @@ import {
   resolveTimelineAtTime
 } from '../timeline/sequencer';
 import { computeSegmentParallaxOffset, wrapTileOffset } from '../parallax/syncMath';
-import { evaluateCharacterPose, sampleElementAnimation } from '../animation/sampler';
+import {
+  evaluateCharacterPose,
+  evaluateMotionPath,
+  IDENTITY_PART,
+  sampleElementAnimation,
+  type ResolvedPartTransform
+} from '../animation/sampler';
 import { computeRenderOrder } from '../renderer/stageRenderer';
 import { getAssetUrl } from '../../services/assetLoader';
 
@@ -54,11 +60,18 @@ async function preloadProjectImages(
     }
 
     for (const item of seg.items) {
-      if (item.kind === 'character') {
+      if (item.inlineSvg) {
+        urls.add(item.inlineSvg);
+      } else if (item.kind === 'character') {
         const ch = library.characters.find((c) => c.id === item.characterId);
-        const variant = ch?.variants.find((v) => v.id === item.variantId);
-        const rel = variant?.preview ?? ch?.fullSvg;
-        if (rel) urls.add(rel);
+        if (ch) {
+          for (const part of Object.values(ch.parts)) {
+            urls.add(part.file);
+          }
+          const variant = ch.variants.find((v) => v.id === item.variantId);
+          const rel = variant?.preview ?? ch.fullSvg;
+          if (rel) urls.add(rel);
+        }
       } else if (item.kind === 'element') {
         const el = library.elements.find((e) => e.id === item.elementId);
         if (el) urls.add(el.file);
@@ -69,11 +82,34 @@ async function preloadProjectImages(
   const cache = new Map<string, HTMLImageElement>();
   await Promise.all(
     Array.from(urls).map(async (rel) => {
-      const img = await loadImage(getAssetUrl(rel));
+      const src = rel.startsWith('data:') ? rel : getAssetUrl(rel);
+      const img = await loadImage(src);
       if (img) cache.set(rel, img);
     })
   );
   return cache;
+}
+
+function drawArticulatedPart(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement | undefined,
+  t: ResolvedPartTransform,
+  pivot: { x: number; y: number },
+  drawW: number,
+  drawH: number,
+  children?: () => void
+) {
+  const px = (pivot.x / 512) * drawW - drawW / 2;
+  const py = (pivot.y / 768) * drawH - drawH / 2;
+  ctx.save();
+  ctx.translate((t.x / 512) * drawW, (t.y / 768) * drawH);
+  ctx.translate(px, py);
+  ctx.rotate((t.rotation * Math.PI) / 180);
+  ctx.scale(t.scaleX, t.scaleY);
+  ctx.translate(-px, -py);
+  if (img) ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+  children?.();
+  ctx.restore();
 }
 
 function drawRoundedRect(
@@ -159,13 +195,11 @@ export async function exportProjectToMp4(req: ExportRequest): Promise<void> {
 
         ctx.save();
 
-        // Outgoing transition transform
+        // Outgoing transition transform (blend smoothly over background to avoid blank frames)
         if (state.inTransition) {
           const p = state.transitionProgress;
-          if (state.transitionType === 'cross_dissolve') {
-            ctx.globalAlpha = 1 - p;
-          } else if (state.transitionType === 'slide' || state.transitionType === 'push') {
-            ctx.translate(-p * width, 0);
+          if (state.transitionType === 'cross_dissolve' || state.transitionType === 'slide' || state.transitionType === 'push') {
+            ctx.globalAlpha = 1 - p * 0.75;
           } else if (state.transitionType === 'wipe') {
             ctx.beginPath();
             ctx.rect(0, 0, width * (1 - p), height);
@@ -191,6 +225,12 @@ export async function exportProjectToMp4(req: ExportRequest): Promise<void> {
         } else if (bg) {
           const img = imageCache.get(bg.file);
           if (img) ctx.drawImage(img, 0, 0, width, height);
+        }
+
+        // 1.5 Night Tint Overlay
+        if (seg.nightTint) {
+          ctx.fillStyle = 'rgba(10, 18, 45, 0.45)';
+          ctx.fillRect(0, 0, width, height);
         }
 
         // 2. Weather Overlays (rain / snow)
@@ -232,6 +272,8 @@ export async function exportProjectToMp4(req: ExportRequest): Promise<void> {
           let charPoseRot = 0;
           let charBobY = 0;
 
+          let charPose: Record<string, ResolvedPartTransform> = {};
+
           if (item.kind === 'element') {
             const elItem = item as ElementStageItem;
             if (elItem.movesWithGround) {
@@ -252,20 +294,38 @@ export async function exportProjectToMp4(req: ExportRequest): Promise<void> {
             }
           } else if (item.kind === 'character') {
             const chItem = item as CharacterStageItem;
-            const { pose } = evaluateCharacterPose(
+            const evaluated = evaluateCharacterPose(
               chItem.animations,
               req.library.characterAnimations,
               localTime
             );
-            charBobY = pose['torso']?.y ?? 0;
-            charPoseRot = pose['torso']?.rotation ?? 0;
+            charPose = evaluated.pose;
+            const chDef = req.library.characters.find((c) => c.id === chItem.characterId);
+            if (
+              chItem.inlineSvg ||
+              !chDef ||
+              Object.keys(chDef.parts).length === 0 ||
+              chItem.variantId !== 'classic'
+            ) {
+              charBobY = charPose['torso']?.y ?? 0;
+              charPoseRot = charPose['torso']?.rotation ?? 0;
+            }
+          }
+
+          let baseItemX = item.x;
+          let baseItemY = item.y;
+          if (item.motion) {
+            const mp = evaluateMotionPath(item.motion, localTime - item.startTime);
+            baseItemX = mp.x;
+            baseItemY = mp.y;
+            extraRot += mp.tiltDeg;
           }
 
           const displayX =
-            item.kind === 'element' && (item as ElementStageItem).movesWithGround
-              ? ((((item.x + extraX) % 1480) + 1480) % 1480) - 100
-              : item.x + extraX;
-          const displayY = item.y + extraY + charBobY;
+            item.kind === 'element' && (item as ElementStageItem).movesWithGround && !item.motion
+              ? ((((baseItemX + extraX) % 1480) + 1480) % 1480) - 100
+              : baseItemX + extraX;
+          const displayY = baseItemY + extraY + charBobY;
 
           ctx.save();
           ctx.globalAlpha *= item.opacity * extraOpacity;
@@ -278,20 +338,67 @@ export async function exportProjectToMp4(req: ExportRequest): Promise<void> {
 
           if (item.kind === 'character') {
             const ch = req.library.characters.find((c) => c.id === item.characterId);
-            const variant = ch?.variants.find((v) => v.id === item.variantId);
-            const rel = variant?.preview ?? ch?.fullSvg;
-            const img = rel ? imageCache.get(rel) : undefined;
-            if (img) {
-              const drawW = 220 * scaleX;
-              const drawH = 330 * scaleY;
-              ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+            const drawW = 220 * scaleX;
+            const drawH = 330 * scaleY;
+            if (!item.inlineSvg && ch && Object.keys(ch.parts).length > 0 && item.variantId === 'classic') {
+              const p = (n: string) => charPose[n] ?? IDENTITY_PART;
+              const piv = (n: string) => ch.parts[n]?.pivot ?? { x: 256, y: 384 };
+              const imgOf = (n: string) => {
+                const f = ch.parts[n]?.file;
+                return f ? imageCache.get(f) : undefined;
+              };
+              const torsoT = p('torso');
+              const headCombined: ResolvedPartTransform = {
+                ...p('head'),
+                x: torsoT.x + p('head').x,
+                y: torsoT.y + p('head').y
+              };
+              drawArticulatedPart(ctx, undefined, headCombined, piv('head'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('hair'), p('hair'), piv('hair'), drawW, drawH);
+              });
+              drawArticulatedPart(ctx, imgOf('upperLegL'), p('upperLegL'), piv('upperLegL'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('lowerLegL'), p('lowerLegL'), piv('lowerLegL'), drawW, drawH, () => {
+                  drawArticulatedPart(ctx, imgOf('footL'), p('footL'), piv('footL'), drawW, drawH);
+                });
+              });
+              drawArticulatedPart(ctx, imgOf('upperLegR'), p('upperLegR'), piv('upperLegR'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('lowerLegR'), p('lowerLegR'), piv('lowerLegR'), drawW, drawH, () => {
+                  drawArticulatedPart(ctx, imgOf('footR'), p('footR'), piv('footR'), drawW, drawH);
+                });
+              });
+              drawArticulatedPart(ctx, imgOf('upperArmL'), { ...p('upperArmL'), y: p('upperArmL').y + torsoT.y }, piv('upperArmL'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('lowerArmL'), p('lowerArmL'), piv('lowerArmL'), drawW, drawH, () => {
+                  drawArticulatedPart(ctx, imgOf('handL'), p('handL'), piv('handL'), drawW, drawH);
+                });
+              });
+              drawArticulatedPart(ctx, imgOf('torso'), torsoT, piv('torso'), drawW, drawH);
+              drawArticulatedPart(ctx, imgOf('head'), headCombined, piv('head'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('mouth'), p('mouth'), piv('mouth'), drawW, drawH);
+                drawArticulatedPart(ctx, imgOf('hat'), p('hat'), piv('hat'), drawW, drawH);
+              });
+              drawArticulatedPart(ctx, imgOf('upperArmR'), { ...p('upperArmR'), y: p('upperArmR').y + torsoT.y }, piv('upperArmR'), drawW, drawH, () => {
+                drawArticulatedPart(ctx, imgOf('lowerArmR'), p('lowerArmR'), piv('lowerArmR'), drawW, drawH, () => {
+                  drawArticulatedPart(ctx, imgOf('handR'), p('handR'), piv('handR'), drawW, drawH, () => {
+                    drawArticulatedPart(ctx, imgOf('prop'), p('prop'), piv('prop'), drawW, drawH);
+                  });
+                });
+              });
+            } else {
+              const variant = ch?.variants.find((v) => v.id === item.variantId);
+              const rel = item.inlineSvg ?? variant?.preview ?? ch?.fullSvg;
+              const img = rel ? imageCache.get(rel) : undefined;
+              if (img) ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
             }
           } else if (item.kind === 'element') {
             const el = req.library.elements.find((x) => x.id === item.elementId);
-            const img = el ? imageCache.get(el.file) : undefined;
-            if (el && img) {
-              const drawW = el.size.width * 0.65 * scaleX;
-              const drawH = el.size.height * 0.65 * scaleY;
+            const rel = item.inlineSvg ?? el?.file;
+            const img = rel ? imageCache.get(rel) : undefined;
+            if (img) {
+              const aspect = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 0.6;
+              const wBase = el ? el.size.width * 0.65 : 200;
+              const hBase = el ? el.size.height * 0.65 : Math.round(wBase * aspect);
+              const drawW = wBase * scaleX;
+              const drawH = hBase * scaleY;
               ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
             }
           } else if (item.kind === 'text') {

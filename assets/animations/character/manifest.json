@@ -2,237 +2,246 @@
   "schemaVersion": "1.0.0",
   "animations": [
     {
-      "id": "idle",
-      "name": "Idle",
-      "category": "basic",
-      "duration": 2.0,
-      "loop": true,
-      "file": "animations/character/idle.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "walk",
-      "name": "Walk",
-      "category": "locomotion",
-      "duration": 1.0,
-      "loop": true,
-      "file": "animations/character/walk.json",
-      "hasLocomotion": true
-    },
-    {
-      "id": "run",
-      "name": "Run",
-      "category": "locomotion",
-      "duration": 0.6,
-      "loop": true,
-      "file": "animations/character/run.json",
-      "hasLocomotion": true
-    },
-    {
-      "id": "talk",
-      "name": "Talk",
-      "category": "expression",
-      "duration": 0.8,
-      "loop": true,
-      "file": "animations/character/talk.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "wave",
-      "name": "Wave",
-      "category": "gesture",
-      "duration": 1.2,
-      "loop": true,
-      "file": "animations/character/wave.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "raise_hand",
-      "name": "Raise Hand",
-      "category": "gesture",
-      "duration": 1.2,
-      "loop": false,
-      "file": "animations/character/raise_hand.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "point",
-      "name": "Point",
-      "category": "gesture",
-      "duration": 1.4,
-      "loop": false,
-      "file": "animations/character/point.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "nod",
-      "name": "Nod Yes",
-      "category": "expression",
-      "duration": 1.0,
-      "loop": true,
-      "file": "animations/character/nod.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "shake_head",
-      "name": "Shake Head No",
-      "category": "expression",
-      "duration": 1.0,
-      "loop": true,
-      "file": "animations/character/shake_head.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "think",
-      "name": "Think",
-      "category": "expression",
-      "duration": 2.0,
-      "loop": true,
-      "file": "animations/character/think.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "clap",
-      "name": "Clap",
-      "category": "gesture",
-      "duration": 0.6,
-      "loop": true,
-      "file": "animations/character/clap.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "jump",
-      "name": "Jump",
+      "id": "carry",
+      "name": "Carry Object",
+      "duration": 1,
+      "file": "animations/character/carry.json",
       "category": "action",
-      "duration": 0.9,
       "loop": true,
-      "file": "animations/character/jump.json",
       "hasLocomotion": false
     },
     {
       "id": "celebrate",
       "name": "Celebrate",
-      "category": "expression",
       "duration": 1.2,
-      "loop": true,
       "file": "animations/character/celebrate.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "surprised",
-      "name": "Surprised",
       "category": "expression",
-      "duration": 1.2,
-      "loop": false,
-      "file": "animations/character/surprised.json",
+      "loop": true,
       "hasLocomotion": false
     },
     {
-      "id": "sad",
-      "name": "Sad",
-      "category": "expression",
-      "duration": 2.0,
+      "id": "clap",
+      "name": "Clap",
+      "duration": 0.6,
+      "file": "animations/character/clap.json",
+      "category": "gesture",
       "loop": true,
-      "file": "animations/character/sad.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "laugh",
-      "name": "Laugh",
-      "category": "expression",
-      "duration": 0.7,
-      "loop": true,
-      "file": "animations/character/laugh.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "dance_groove",
-      "name": "Dance: Groove",
-      "category": "dance",
-      "duration": 1.0,
-      "loop": true,
-      "file": "animations/character/dance_groove.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "dance_robot",
-      "name": "Dance: Robot",
-      "category": "dance",
-      "duration": 1.2,
-      "loop": true,
-      "file": "animations/character/dance_robot.json",
       "hasLocomotion": false
     },
     {
       "id": "dance_disco",
       "name": "Dance: Disco",
-      "category": "dance",
-      "duration": 1.0,
-      "loop": true,
+      "duration": 1,
       "file": "animations/character/dance_disco.json",
-      "hasLocomotion": false
-    },
-    {
-      "id": "work_typing",
-      "name": "Work: Typing",
-      "category": "work",
-      "duration": 0.5,
+      "category": "dance",
       "loop": true,
-      "file": "animations/character/work_typing.json",
       "hasLocomotion": false
     },
     {
-      "id": "work_hammering",
-      "name": "Work: Hammering",
-      "category": "work",
-      "duration": 0.7,
+      "id": "dance_groove",
+      "name": "Dance: Groove",
+      "duration": 1,
+      "file": "animations/character/dance_groove.json",
+      "category": "dance",
       "loop": true,
-      "file": "animations/character/work_hammering.json",
       "hasLocomotion": false
     },
     {
-      "id": "work_writing",
-      "name": "Work: Writing",
-      "category": "work",
+      "id": "dance_robot",
+      "name": "Dance: Robot",
+      "duration": 1.2,
+      "file": "animations/character/dance_robot.json",
+      "category": "dance",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "idle",
+      "name": "Idle",
+      "duration": 2,
+      "file": "animations/character/idle.json",
+      "category": "basic",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "jump",
+      "name": "Jump",
       "duration": 0.9,
+      "file": "animations/character/jump.json",
+      "category": "action",
       "loop": true,
-      "file": "animations/character/work_writing.json",
       "hasLocomotion": false
     },
     {
-      "id": "work_tool",
-      "name": "Work: Using Tool",
-      "category": "work",
-      "duration": 0.8,
+      "id": "laugh",
+      "name": "Laugh",
+      "duration": 0.7,
+      "file": "animations/character/laugh.json",
+      "category": "expression",
       "loop": true,
-      "file": "animations/character/work_tool.json",
       "hasLocomotion": false
+    },
+    {
+      "id": "nod",
+      "name": "Nod Yes",
+      "duration": 1,
+      "file": "animations/character/nod.json",
+      "category": "expression",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "panic",
+      "name": "Panic",
+      "duration": 0.5,
+      "file": "animations/character/panic.json",
+      "category": "expression",
+      "loop": true,
+      "hasLocomotion": true
     },
     {
       "id": "phone_call",
       "name": "Phone Call",
-      "category": "action",
       "duration": 1.6,
-      "loop": true,
       "file": "animations/character/phone_call.json",
+      "category": "action",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "point",
+      "name": "Point",
+      "duration": 1.4,
+      "file": "animations/character/point.json",
+      "category": "gesture",
+      "loop": false,
+      "hasLocomotion": false
+    },
+    {
+      "id": "raise_hand",
+      "name": "Raise Hand",
+      "duration": 1.2,
+      "file": "animations/character/raise_hand.json",
+      "category": "gesture",
+      "loop": false,
+      "hasLocomotion": false
+    },
+    {
+      "id": "run",
+      "name": "Run",
+      "duration": 0.6,
+      "file": "animations/character/run.json",
+      "category": "locomotion",
+      "loop": true,
+      "hasLocomotion": true
+    },
+    {
+      "id": "sad",
+      "name": "Sad",
+      "duration": 2,
+      "file": "animations/character/sad.json",
+      "category": "expression",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "shake_head",
+      "name": "Shake Head No",
+      "duration": 1,
+      "file": "animations/character/shake_head.json",
+      "category": "expression",
+      "loop": true,
       "hasLocomotion": false
     },
     {
       "id": "sit",
       "name": "Sit",
-      "category": "action",
-      "duration": 2.0,
-      "loop": true,
+      "duration": 2,
       "file": "animations/character/sit.json",
+      "category": "action",
+      "loop": true,
       "hasLocomotion": false
     },
     {
-      "id": "carry",
-      "name": "Carry Object",
-      "category": "action",
-      "duration": 1.0,
+      "id": "surprised",
+      "name": "Surprised",
+      "duration": 1.2,
+      "file": "animations/character/surprised.json",
+      "category": "expression",
+      "loop": false,
+      "hasLocomotion": false
+    },
+    {
+      "id": "talk",
+      "name": "Talk",
+      "duration": 0.8,
+      "file": "animations/character/talk.json",
+      "category": "expression",
       "loop": true,
-      "file": "animations/character/carry.json",
+      "hasLocomotion": false
+    },
+    {
+      "id": "think",
+      "name": "Think",
+      "duration": 2,
+      "file": "animations/character/think.json",
+      "category": "expression",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "duration": 1,
+      "file": "animations/character/walk.json",
+      "category": "locomotion",
+      "loop": true,
+      "hasLocomotion": true
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "duration": 1.2,
+      "file": "animations/character/wave.json",
+      "category": "gesture",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "work_hammering",
+      "name": "Work: Hammering",
+      "duration": 0.7,
+      "file": "animations/character/work_hammering.json",
+      "category": "work",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "work_tool",
+      "name": "Work: Using Tool",
+      "duration": 0.8,
+      "file": "animations/character/work_tool.json",
+      "category": "work",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "work_typing",
+      "name": "Work: Typing",
+      "duration": 0.5,
+      "file": "animations/character/work_typing.json",
+      "category": "work",
+      "loop": true,
+      "hasLocomotion": false
+    },
+    {
+      "id": "work_writing",
+      "name": "Work: Writing",
+      "duration": 0.9,
+      "file": "animations/character/work_writing.json",
+      "category": "work",
+      "loop": true,
       "hasLocomotion": false
     }
   ]
