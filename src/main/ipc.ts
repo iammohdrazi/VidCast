@@ -2,6 +2,8 @@ import { app, dialog, ipcMain, type BrowserWindow } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FfmpegExporter, type ExportJobOptions } from './exporter';
+import { registerAiIpcHandlers } from './ai/ipc';
+import { registerTtsIpcHandlers } from './tts/sapi';
 
 const exporter = new FfmpegExporter();
 
@@ -40,6 +42,8 @@ function addRecentProject(filePath: string): void {
 }
 
 export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): void {
+  registerAiIpcHandlers(getMainWindow);
+  registerTtsIpcHandlers();
   ipcMain.handle('assets:getRoot', () => getAssetsRoot());
 
   ipcMain.handle('assets:readJson', (_event, relPath: string) => {

@@ -293,6 +293,55 @@ declare global {
       onExportProgress: (
         callback: (payload: { percent: number; frame: number }) => void
       ) => () => void;
+      ai?: {
+        getProviders: () => Promise<{
+          providers: Array<{
+            id: string;
+            label: string;
+            signupUrl: string | null;
+            requiresKey: boolean;
+            isCloud: boolean;
+            enabled: boolean;
+            selectedModel: string;
+            maskedKeys: Array<{ id: string; hint: string }>;
+            priority: number;
+          }>;
+          settings: {
+            privateMode: boolean;
+            cloudConsentGiven: boolean;
+            speedPreset: 'fast' | 'balanced' | 'quality';
+            priority: string[];
+            encryptionAvailable: boolean;
+            hasAnyCloudKey: boolean;
+            customBaseUrl: string;
+          };
+        }>;
+        getStatus: () => Promise<{
+          privateMode: boolean;
+          cloudConsentGiven: boolean;
+          speedPreset: 'fast' | 'balanced' | 'quality';
+          encryptionAvailable: boolean;
+          hasAnyCloudKey: boolean;
+        }>;
+        setKey: (providerId: string, rawKey: string) => Promise<{ id: string; hint: string }>;
+        removeKey: (providerId: string, keyId: string) => Promise<boolean>;
+        setPriority: (priority: string[]) => Promise<boolean>;
+        setPrivateMode: (enabled: boolean) => Promise<boolean>;
+        setConsent: (consented: boolean) => Promise<boolean>;
+        setProviderEnabled: (providerId: string, enabled: boolean) => Promise<boolean>;
+        setSelectedModel: (providerId: string, modelId: string) => Promise<boolean>;
+        setCustomBaseUrl: (baseUrl: string) => Promise<boolean>;
+        setSpeedPreset: (preset: 'fast' | 'balanced' | 'quality') => Promise<boolean>;
+        listModels: (providerId: string) => Promise<Array<{ id: string; name: string; recommended: boolean }>>;
+        testConnection: (providerId: string) => Promise<{ ok: boolean; status: string; message: string }>;
+        planScript: (payload: unknown) => Promise<unknown>;
+        cancel: () => Promise<boolean>;
+        onProgress: (callback: (payload: { stage: string; detail: string }) => void) => () => void;
+      };
+      tts?: {
+        listVoices: () => Promise<Array<{ id: string; name: string; locale: string }>>;
+        synthesize: (text: string, voiceName?: string, rate?: number) => Promise<{ filePath: string; durationSec: number }>;
+      };
     };
   }
 }

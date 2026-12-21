@@ -24,5 +24,6 @@
     }
   },
   "include": ["src/renderer", "tests"],
+  "exclude": ["tests/aiMain.test.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

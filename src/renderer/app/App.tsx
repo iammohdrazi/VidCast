@@ -3,6 +3,7 @@ import { TopBar } from '../components/common/TopBar';
 import { ExportModal } from '../components/common/ExportModal';
 import { SettingsModal } from '../components/common/SettingsModal';
 import { ShortcutsModal } from '../components/common/ShortcutsModal';
+import { ScriptToVideoModal } from '../components/common/ScriptToVideoModal';
 import { LeftSidebar } from '../components/sidebar/LeftSidebar';
 import { StageCanvas } from '../components/stage/StageCanvas';
 import { PropertiesPanel } from '../components/properties/PropertiesPanel';
@@ -38,7 +39,9 @@ export function App() {
 
   const [showExport, setShowExport] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<'general' | 'ai'>('general');
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showScriptToVideo, setShowScriptToVideo] = useState(false);
 
   // Load manifests on startup
   useEffect(() => {
@@ -173,8 +176,12 @@ export function App() {
         onOpen={() => void handleOpen()}
         onSave={() => void handleSave()}
         onExport={() => setShowExport(true)}
-        onSettings={() => setShowSettings(true)}
+        onSettings={() => {
+          setSettingsTab('general');
+          setShowSettings(true);
+        }}
         onShortcuts={() => setShowShortcuts(true)}
+        onScriptToVideo={() => setShowScriptToVideo(true)}
         onRefresh={() => setStatusMessage('Everything is up to date')}
       />
 
@@ -187,8 +194,23 @@ export function App() {
       <TimelinePanel />
 
       {showExport && <ExportModal onClose={() => setShowExport(false)} />}
-      {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
+      {showSettings && (
+        <SettingsModal
+          initialTab={settingsTab}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
       {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
+      {showScriptToVideo && (
+        <ScriptToVideoModal
+          onClose={() => setShowScriptToVideo(false)}
+          onOpenAiSettings={() => {
+            setShowScriptToVideo(false);
+            setSettingsTab('ai');
+            setShowSettings(true);
+          }}
+        />
+      )}
     </div>
   );
 }

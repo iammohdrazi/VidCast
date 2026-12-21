@@ -9,7 +9,8 @@ import {
   Download,
   Settings,
   RefreshCw,
-  HelpCircle
+  HelpCircle,
+  Sparkles
 } from 'lucide-react';
 import { useEditorStore } from '../../store/useEditorStore';
 import logoUrl from '../../assets/logo.png';
@@ -22,6 +23,7 @@ interface TopBarProps {
   onSettings: () => void;
   onRefresh?: () => void;
   onShortcuts?: () => void;
+  onScriptToVideo?: () => void;
   syncStatus?: 'Up to date' | 'Updating' | 'Offline' | 'New content available';
 }
 
@@ -33,6 +35,7 @@ export function TopBar({
   onSettings,
   onRefresh,
   onShortcuts,
+  onScriptToVideo,
   syncStatus = 'Up to date'
 }: TopBarProps) {
   const {
@@ -108,6 +111,16 @@ export function TopBar({
       </div>
 
       <div className="topbar-group">
+        {onScriptToVideo && (
+          <button
+            className="btn"
+            style={{ borderColor: 'rgba(96,165,250,0.5)', color: '#93c5fd' }}
+            onClick={onScriptToVideo}
+            title="Create scenes from a script or story"
+          >
+            <Sparkles size={14} /> Script to Video
+          </button>
+        )}
         {onRefresh && (
           <button className="btn btn-icon" onClick={onRefresh} title="Refresh asset catalog">
             <RefreshCw size={14} />
